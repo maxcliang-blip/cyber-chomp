@@ -111,9 +111,11 @@ function openMainMenu() {
 }
 
 function showHowToPlay() {
-    game.splash("HOW TO PLAY", "Arrows: move   Space/A: laser")
-    game.splash("GOAL", "Beat Firewall for the Red Key, then defeat the Boss")
-    game.splash("STORY", "Drone & Ghost were Pac-Man's school friends. A big fight got them all expelled.")
+    openMenu("howto", "HOW TO PLAY", [], 1, 9, 15, 2)
+    scene.setBackgroundImage(drawHowToPlayBackground())
+    pauseButton.setFlag(SpriteFlag.Invisible, true)
+    menuHint = destroyIfExists(menuHint)
+    menuHint = makeHudText("Enter/A: back", 80, 111, 15, SpriteKind.Hud)
 }
 
 function startFromMainMenu() {
@@ -177,8 +179,7 @@ function makeMenuPac(): Image {
     return p
 }
 
-function drawMainMenuBackground(): Image {
-    let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+function drawMenuGrid(m: Image) {
     m.fill(1)
     for (let gx = 8; gx < SCREEN_WIDTH; gx += 16) {
         m.drawLine(gx, 0, gx, SCREEN_HEIGHT, 13)
@@ -189,6 +190,11 @@ function drawMainMenuBackground(): Image {
     m.fillRect(0, 0, SCREEN_WIDTH, 3, 9)
     m.fillRect(0, SCREEN_HEIGHT - 3, SCREEN_WIDTH, 3, 9)
     m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 9)
+}
+
+function drawMainMenuBackground(): Image {
+    let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+    drawMenuGrid(m)
     for (let dx = 10; dx < SCREEN_WIDTH - 4; dx += 14) {
         m.fillRect(dx, 34, 2, 2, 4)
     }
@@ -201,8 +207,21 @@ function drawMainMenuBackground(): Image {
     return m
 }
 
+function drawHowToPlayBackground(): Image {
+    let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+    drawMenuGrid(m)
+    fancyText.draw("MOVE: ARROWS   FIRE: SPACE/A", m, 7, 34, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("SKILL TREE: K", m, 7, 45, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("GOAL: BEAT FIREWALL FOR", m, 7, 58, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("THE RED KEY, THEN THE BOSS.", m, 7, 68, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("STORY: DRONE & GHOST WERE", m, 7, 82, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("PAC-MAN'S FRIENDS. A FIGHT", m, 7, 92, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("GOT THEM ALL EXPELLED.", m, 7, 102, 0, 15, fancyText.bold_sans_7)
+    return m
+}
+
 function isMenuOrMinigame(): boolean {
-    const menuStates: GameplayState[] = ["debug", "skill", "main", "pause", "minigame", "secret"]
+    const menuStates: GameplayState[] = ["debug", "skill", "main", "howto", "pause", "minigame", "secret"]
     return menuStates.indexOf(gameplayState) !== -1 || minigameActive != ""
 }
 function destroyIfExists(s: Sprite): null {
@@ -237,6 +256,10 @@ function handleNavigation(dir: number) {
 }
 
 function menuConfirm() {
+    if (gameplayState == "howto") {
+        openMainMenu()
+        return
+    }
     if (mapExitPrompt) {
         closeMenu()
     } else if (menuSelection >= 0 && menuSelection < activeMenuItems.length) {
@@ -245,13 +268,15 @@ function menuConfirm() {
 }
 
 browserEvents.Enter.onEvent(browserEvents.KeyEvent.Pressed, function () {
-    if (gameplayState == "debug" || gameplayState == "secret" || gameplayState == "main") {
+    if (gameplayState == "debug" || gameplayState == "secret" || gameplayState == "main" || gameplayState == "howto") {
         menuConfirm()
     }
 })
 
 browserEvents.Comma.onEvent(browserEvents.KeyEvent.Pressed, function () {
-    if (gameplayState == "debug" || gameplayState == "secret") {
+    if (gameplayState == "howto") {
+        openMainMenu()
+    } else if (gameplayState == "debug" || gameplayState == "secret") {
         closeMenu()
     } else if (minigameActive != "") {
         endMinigame(false)
@@ -392,7 +417,7 @@ let dungeonGrid = [
         9
     ]
 ]
-type GameplayState = "playing" | "minigame" | "debug" | "pause" | "skill" | "boss" | "main" | "secret";
+type GameplayState = "playing" | "minigame" | "debug" | "pause" | "skill" | "boss" | "main" | "howto" | "secret";
 let gameplayState: GameplayState = "playing";
 namespace SpriteKind {
     export const Follower = SpriteKind.create()
@@ -859,7 +884,7 @@ function startFirewall() {
     playFirewallSequence(true)
 }
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
-    if (gameplayState == "main") {
+    if (gameplayState == "main" || gameplayState == "howto") {
         menuConfirm()
         return
     }
@@ -1191,6 +1216,10 @@ function makeFirewallSequence(length: number) {
 
 browserEvents.MouseLeft.onEvent(browserEvents.MouseButtonEvent.Pressed, function (x, y) {
     if (gameplayState == "pause") {
+        return
+    }
+    if (gameplayState == "howto") {
+        openMainMenu()
         return
     }
     if (gameplayState == "main") {
