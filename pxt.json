@@ -5,7 +5,8 @@
         "device": "*",
         "browser-events": "*",
         "arcade-fancy-text": "github:riknoll/arcade-fancy-text#v0.2.2",
-        "pxt-status-bar": "github:jwunderl/pxt-status-bar#v0.4.2"
+        "pxt-status-bar": "github:jwunderl/pxt-status-bar#v0.4.2",
+        "settings-blocks": "github:microsoft/pxt-settings-blocks#v1.0.0"
     },
     "files": [
         "main.ts",
