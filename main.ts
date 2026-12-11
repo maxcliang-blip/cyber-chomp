@@ -57,18 +57,26 @@ function openMenu(state: GameplayState, title: string, items: MenuItem[], bgColo
     controller.moveSprite(cyberPacman, 0, 0)
     pauseButton.setImage(debugIcon)
 
-    bg = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
-    bg.fill(bgColor)
-    scene.setBackgroundImage(bg)
+    let isMain = state == "main"
+    if (isMain) {
+        scene.setBackgroundImage(drawMainMenuBackground())
+        pauseButton.setFlag(SpriteFlag.Invisible, true)
+    } else {
+        bg = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+        bg.fill(bgColor)
+        scene.setBackgroundImage(bg)
+    }
 
     menuTitle = destroyIfExists(menuTitle)
     menuHint = destroyIfExists(menuHint)
-    menuTitle = makeHudText(title, 80, 18, titleColor, SpriteKind.Hud)
-    menuHint = makeHudText("Up/Down: move\nEnter: select Comma: close", 80, 100, textColor, SpriteKind.Hud)
+    menuTitle = makeHudText(title, 80, isMain ? 14 : 18, titleColor, SpriteKind.Hud)
+    menuHint = makeHudText(isMain ? "Up/Down: move  Enter/A: select" : "Up/Down: move\nEnter: select Comma: close", 80, isMain ? 104 : 100, textColor, SpriteKind.Hud)
 
     activeMenuItems = items
     activeMenuColor = textColor
     activeMenuSelectedColor = selColor
+    menuOptionY = isMain ? 46 : 38
+    menuOptionGap = isMain ? 12 : 11
     menuSelection = 0
     renderMenuOptions()
 }
@@ -77,7 +85,7 @@ function renderMenuOptions() {
     cleanUIElements(menuSprites)
     for (let k = 0; k < activeMenuItems.length; k++) {
         let prefix = menuSelection == k ? "> " : " "
-        let opt = makeHudText(`${prefix}${k + 1}. ${activeMenuItems[k].getLabel()}`, 80, 38 + k * 11, menuSelection == k ? activeMenuSelectedColor : activeMenuColor, SpriteKind.Hud)
+        let opt = makeHudText(`${prefix}${k + 1}. ${activeMenuItems[k].getLabel()}`, 80, menuOptionY + k * menuOptionGap, menuSelection == k ? activeMenuSelectedColor : activeMenuColor, SpriteKind.Hud)
         menuSprites.push(opt)
     }
 }
@@ -87,6 +95,110 @@ function closeMenu() {
     menuHint = destroyIfExists(menuHint)
     cleanUIElements(menuSprites)
     restoreGameplayState("debug")
+}
+
+let menuOptionY = 38
+let menuOptionGap = 11
+
+let mainMenuItems: MenuItem[] = [
+    { getLabel: () => "Continue", action: () => startFromMainMenu() },
+    { getLabel: () => "New Game", action: () => startNewGame() },
+    { getLabel: () => "How to Play", action: () => showHowToPlay() }
+]
+
+function openMainMenu() {
+    openMenu("main", "CYBER CHOMP", mainMenuItems, 1, 9, 15, 2)
+}
+
+function showHowToPlay() {
+    game.splash("HOW TO PLAY", "Arrows: move   Space/A: laser")
+    game.splash("GOAL", "Beat Firewall for the Red Key, then defeat the Boss")
+    game.splash("STORY", "Drone & Ghost were Pac-Man's school friends. A big fight got them all expelled.")
+}
+
+function startFromMainMenu() {
+    menuTitle = destroyIfExists(menuTitle)
+    menuHint = destroyIfExists(menuHint)
+    cleanUIElements(menuSprites)
+    gameplayState = bossActive ? "boss" : "playing"
+    setVisible([pauseButton, cyberPacman, statusbar, leveltext, bossHpText], true)
+    minimapSprite.setFlag(SpriteFlag.Invisible, !showMinimap)
+    pauseButton.setImage(pauseIcon)
+    resumeBoss()
+    applyPlayerSpeed()
+    loadRoom(currentRoomRow, currentRoomCol, true)
+}
+
+function startNewGame() {
+    sprites.destroyAllSpritesOfKind(SpriteKind.Follower)
+    sprites.destroyAllSpritesOfKind(SpriteKind.BossShot)
+    boss = destroyIfExists(boss)
+    bossHpText = destroyIfExists(bossHpText)
+    bossActive = false
+    bossDefeated = false
+    resetProgress()
+    loadProgress()
+    startFromMainMenu()
+}
+
+function makeMenuGhost(color: number): Image {
+    let g = image.create(10, 9)
+    g.fillRect(1, 0, 8, 8, color)
+    g.fillRect(0, 2, 10, 5, color)
+    g.fillRect(2, 2, 2, 2, 1)
+    g.fillRect(6, 2, 2, 2, 1)
+    g.fillRect(3, 3, 1, 1, 15)
+    g.fillRect(7, 3, 1, 1, 15)
+    g.setPixel(1, 8, color)
+    g.setPixel(4, 8, color)
+    g.setPixel(7, 8, color)
+    return g
+}
+
+function makeMenuPac(): Image {
+    let p = image.create(11, 11)
+    for (let yy = 0; yy < 11; yy++) {
+        for (let xx = 0; xx < 11; xx++) {
+            let dx = xx - 5
+            let dy = yy - 5
+            if (dx * dx + dy * dy <= 25) {
+                p.setPixel(xx, yy, 4)
+            }
+        }
+    }
+    for (let xx = 6; xx < 11; xx++) {
+        let h = xx - 5
+        for (let yy = 5 - h; yy <= 5 + h; yy++) {
+            if (yy >= 0 && yy < 11) {
+                p.setPixel(xx, yy, 0)
+            }
+        }
+    }
+    return p
+}
+
+function drawMainMenuBackground(): Image {
+    let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+    m.fill(1)
+    for (let gx = 8; gx < SCREEN_WIDTH; gx += 16) {
+        m.drawLine(gx, 0, gx, SCREEN_HEIGHT, 13)
+    }
+    for (let gy = 8; gy < SCREEN_HEIGHT; gy += 16) {
+        m.drawLine(0, gy, SCREEN_WIDTH, gy, 13)
+    }
+    m.fillRect(0, 0, SCREEN_WIDTH, 3, 9)
+    m.fillRect(0, SCREEN_HEIGHT - 3, SCREEN_WIDTH, 3, 9)
+    m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 9)
+    for (let dx = 10; dx < SCREEN_WIDTH - 4; dx += 14) {
+        m.fillRect(dx, 34, 2, 2, 4)
+    }
+    m.drawLine(16, 40, SCREEN_WIDTH - 16, 40, 9)
+    fancyText.draw("ESCAPE THE DUNGEON", m, 40, 22, 0, 9, fancyText.bold_sans_7)
+    fancyText.draw("GOAL: BEAT FIREWALL, THEN THE BOSS", m, 6, 84, 0, 2, fancyText.bold_sans_7)
+    m.drawTransparentImage(makeMenuPac(), 6, 6)
+    m.drawTransparentImage(makeMenuGhost(2), 137, 6)
+    m.drawTransparentImage(makeMenuGhost(6), 149, 10)
+    return m
 }
 
 function isMenuOrMinigame(): boolean {
@@ -118,20 +230,23 @@ function tryMoveRoom(dRow: number, dCol: number, doorBit: number, inDoor: boolea
     }
 }
 function handleNavigation(dir: number) {
-    if ((gameplayState == "debug" || gameplayState == "secret") && !mapExitPrompt && activeMenuItems.length > 0) {
+    if ((gameplayState == "debug" || gameplayState == "secret" || gameplayState == "main") && !mapExitPrompt && activeMenuItems.length > 0) {
         menuSelection = (menuSelection + dir + activeMenuItems.length) % activeMenuItems.length
         renderMenuOptions()
     }
 }
 
-browserEvents.Enter.onEvent(browserEvents.KeyEvent.Pressed, function () {
-    if (gameplayState != "debug" && gameplayState != "secret") {
-        return
-    }
+function menuConfirm() {
     if (mapExitPrompt) {
         closeMenu()
     } else if (menuSelection >= 0 && menuSelection < activeMenuItems.length) {
         activeMenuItems[menuSelection].action()
+    }
+}
+
+browserEvents.Enter.onEvent(browserEvents.KeyEvent.Pressed, function () {
+    if (gameplayState == "debug" || gameplayState == "secret" || gameplayState == "main") {
+        menuConfirm()
     }
 })
 
@@ -744,6 +859,10 @@ function startFirewall() {
     playFirewallSequence(true)
 }
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (gameplayState == "main") {
+        menuConfirm()
+        return
+    }
     if (isGameplayPaused()) {
         return
     }
@@ -1071,7 +1190,18 @@ function makeFirewallSequence(length: number) {
 }
 
 browserEvents.MouseLeft.onEvent(browserEvents.MouseButtonEvent.Pressed, function (x, y) {
-    if (gameplayState == "main" || gameplayState == "pause") {
+    if (gameplayState == "pause") {
+        return
+    }
+    if (gameplayState == "main") {
+        for (let k = 0; k < activeMenuItems.length; k++) {
+            if (Math.abs(y - (menuOptionY + k * menuOptionGap)) <= 5) {
+                menuSelection = k
+                renderMenuOptions()
+                menuConfirm()
+                return
+            }
+        }
         return
     }
     if (gameplayState == "skill") {
@@ -1744,13 +1874,7 @@ function resetProgress() {
 }
 
 //on start
-let freshStart = !settings.exists("room")
 loadProgress()
-if (freshStart) {
-    game.splash("CYBER CHOMP", "Escape the dungeon!")
-    game.splash("Goal: Beat Firewall", "Then defeat the Boss")
-    game.splash("Story", "Drone & Ghost were Pac-Man's school friends. A big fight got them all expelled.")
-}
 
 // for testing,  uncomment to comment everything below
 // statusbar.setFlag(SpriteFlag.Invisible, true)
@@ -1784,6 +1908,7 @@ minimapSprite.z = -1
 bg = image.create(160, 120)
 bg.fill(1)
 loadRoom(currentRoomRow, currentRoomCol, true)
+openMainMenu()
 game.onUpdateInterval(500, function () {
     if (cyberPacman && (Math.round(cyberPacman.x) != lastSavedX || Math.round(cyberPacman.y) != lastSavedY)) {
         lastSavedX = Math.round(cyberPacman.x)
