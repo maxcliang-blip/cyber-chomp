@@ -194,7 +194,7 @@ function drawMainMenuBackground(): Image {
     }
     m.drawLine(16, 40, SCREEN_WIDTH - 16, 40, 9)
     fancyText.draw("ESCAPE THE DUNGEON", m, 40, 22, 0, 9, fancyText.bold_sans_7)
-    fancyText.draw("GOAL: BEAT FIREWALL, THEN THE BOSS", m, 6, 84, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("GOAL: FIREWALL THEN BOSS", m, 20, 84, 0, 2, fancyText.bold_sans_7)
     m.drawTransparentImage(makeMenuPac(), 6, 6)
     m.drawTransparentImage(makeMenuGhost(2), 137, 6)
     m.drawTransparentImage(makeMenuGhost(6), 149, 10)
