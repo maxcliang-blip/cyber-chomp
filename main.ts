@@ -1565,109 +1565,182 @@ let lastSavedX: number
 let lastSavedY: number
 
 function saveSettings() {
-    settings.writeNumber("showCoordinates", showCoordinates ? 1 : 0)
-    settings.writeNumber("showMinimap", showMinimap ? 1 : 0)
-    settings.writeNumber("hasRedKey", hasRedKey ? 1 : 0)
-    settings.writeNumber("consoleRemoved", consoleRemoved ? 1 : 0)
-    settings.writeNumber("console1hidden", console1hidden ? 1 : 0)
-    settings.writeNumber("popup1hidden", popup1hidden ? 1 : 0)
+    settings.writeNumberArray("settings", [
+        showCoordinates ? 1 : 0,
+        showMinimap ? 1 : 0,
+        popup1hidden ? 1 : 0,
+        console1hidden ? 1 : 0,
+        hasRedKey ? 1 : 0,
+        consoleRemoved ? 1 : 0
+    ])
 }
 
 function saveXP() {
-    settings.writeNumber("xp", xp)
-    settings.writeNumber("xplevel", xplevel)
-    settings.writeNumber("xptonext", xptonext)
-    settings.writeNumber("skillpoints", skillpoints)
-    settings.writeNumber("ghostStepCharges", ghostStepCharges)
-    settings.writeNumber("SPEED", SPEED)
-    settings.writeNumber("laser_cooldown", laser_cooldown)
-    settings.writeNumber("laserPierceCount", laserPierceCount)
-    settings.writeNumber("xpMultiplier", xpMultiplier)
-    settings.writeNumber("firewallSequenceDelay", firewallSequenceDelay)
-    settings.writeNumber("arenaBoostLevel", arenaBoostLevel)
-    settings.writeNumberArray("skillUnlocks", skills.map(s => s.unlocked ? 1 : 0))
+    settings.writeNumberArray("xp stuff", [
+        xp,
+        xplevel,
+        xptonext,
+        skillpoints,
+        xpMultiplier,
+        ghostStepCharges
+    ])
 }
 
 function saveEnemies() {
-    let data: number[] = []
-    for (let e of sprites.allOfKind(SpriteKind.Follower)) {
-        data.push(e.data.roomRow || 0)
-        data.push(e.data.roomCol || 0)
-        data.push(Math.round(e.x))
-        data.push(e.data.roomRow == null ? -999 : Math.round(e.y))
-        data.push(e.data.speed || 40)
+    initRoomSpawned()
+    settings.writeNumberArray("roomSpawned", roomSpawned.map(v => v ? 1 : 0))
+    settings.writeNumberArray("roomVisited", roomVisited.map(v => v ? 1 : 0))
+    let enemyData: number[] = []
+    for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
+        if (enemy && enemy.data.roomRow != null) {
+            enemyData.push(Math.round(enemy.x))
+            enemyData.push(Math.round(enemy.y))
+            enemyData.push(enemy.data.speed || 40)
+            enemyData.push(enemy.data.roomRow)
+            enemyData.push(enemy.data.roomCol)
+        }
     }
-    // simple encoding: count then 5-tuples
-    // but easier to just store array
-    settings.writeNumberArray("enemies", data)
-    let visited: number[] = []
-    for (let i = 0; i < roomVisited.length; i++) visited.push(roomVisited[i] ? 1 : 0)
-    settings.writeNumberArray("roomVisited", visited)
-    let spawned: number[] = []
-    for (let i = 0; i < roomSpawned.length; i++) spawned.push(roomSpawned[i] ? 1 : 0)
-    settings.writeNumberArray("roomSpawned", spawned)
-}
-
-function resetProgress() {
-    settings.clear()
+    settings.writeNumberArray("enemies", enemyData)
 }
 
 function loadProgress() {
-    if (settings.exists("showCoordinates")) showCoordinates = settings.readNumber("showCoordinates") == 1
-    if (settings.exists("showMinimap")) showMinimap = settings.readNumber("showMinimap") == 1
-    if (settings.exists("hasRedKey")) hasRedKey = settings.readNumber("hasRedKey") == 1
-    if (settings.exists("consoleRemoved")) consoleRemoved = settings.readNumber("consoleRemoved") == 1
-    if (settings.exists("console1hidden")) console1hidden = settings.readNumber("console1hidden") == 1
-    if (settings.exists("popup1hidden")) popup1hidden = settings.readNumber("popup1hidden") == 1
-
-    if (settings.exists("xp")) xp = settings.readNumber("xp")
-    if (settings.exists("xplevel")) xplevel = settings.readNumber("xplevel")
-    if (settings.exists("xptonext")) xptonext = settings.readNumber("xptonext")
-    if (settings.exists("skillpoints")) skillpoints = settings.readNumber("skillpoints")
-    if (settings.exists("ghostStepCharges")) ghostStepCharges = settings.readNumber("ghostStepCharges")
-
-    let unlocks = settings.readNumberArray("skillUnlocks")
-    if (unlocks && unlocks.length == skills.length) {
-        for (let i = 0; i < skills.length; i++) {
-            skills[i].unlocked = unlocks[i] == 1
+    initRoomSpawned()
+    if (settings.exists("roomSpawned")) {
+        let savedSpawned = settings.readNumberArray("roomSpawned")
+        for (let i = 0; i < roomSpawned.length && i < savedSpawned.length; i++) {
+            roomSpawned[i] = savedSpawned[i] == 1
         }
     }
-    if (settings.exists("SPEED")) SPEED = settings.readNumber("SPEED")
-    if (settings.exists("laser_cooldown")) laser_cooldown = settings.readNumber("laser_cooldown")
-    if (settings.exists("laserPierceCount")) laserPierceCount = settings.readNumber("laserPierceCount")
-    if (settings.exists("xpMultiplier")) xpMultiplier = settings.readNumber("xpMultiplier")
-    if (settings.exists("firewallSequenceDelay")) firewallSequenceDelay = settings.readNumber("firewallSequenceDelay")
-    if (settings.exists("arenaBoostLevel")) arenaBoostLevel = settings.readNumber("arenaBoostLevel")
-
-    let room = settings.readNumberArray("room")
-    if (room && room.length == 2) {
-        currentRoomRow = room[0]
-        currentRoomCol = room[1]
-    }
-    let visited = settings.readNumberArray("roomVisited")
-    if (visited && visited.length > 0) {
-        roomVisited = []
-        for (let i = 0; i < visited.length; i++) roomVisited.push(visited[i] == 1)
-    }
-    let spawned = settings.readNumberArray("roomSpawned")
-    if (spawned && spawned.length > 0) {
-        roomSpawned = []
-        for (let i = 0; i < spawned.length; i++) roomSpawned.push(spawned[i] == 1)
+    if (settings.exists("roomVisited")) {
+        let savedVisited = settings.readNumberArray("roomVisited")
+        for (let i = 0; i < roomVisited.length && i < savedVisited.length; i++) {
+            roomVisited[i] = savedVisited[i] == 1
+        }
     }
 
-    // update UI after load
-    fancyText.setText(leveltext, `Level ${xplevel}`)
-    statusbar.max = 30 * xplevel
-    // compute current level progress value
-    let earnedThisLevel = (30 * xplevel) - xptonext
-    if (earnedThisLevel < 0) earnedThisLevel = 0
-    statusbar.value = earnedThisLevel
-
-    let pos = settings.readNumberArray("pacmanpos")
-    if (pos && pos.length == 2) {
-        lastSavedX = pos[0]
-        lastSavedY = pos[1]
+    if (settings.exists("room")) {
+        let savedRoom = settings.readNumberArray("room")
+        if (savedRoom && savedRoom.length >= 2) {
+            currentRoomRow = savedRoom[0]
+            currentRoomCol = savedRoom[1]
+        }
+    } else {
+        currentRoomRow = 0
+        currentRoomCol = 0
     }
+
+    if (settings.exists("xp stuff")) {
+        const savedXP = settings.readNumberArray("xp stuff")
+        xp = savedXP[0] || 0
+        xplevel = savedXP[1] || 1
+        xptonext = savedXP[2] || 30
+        statusbar.max = 30 * xplevel
+        statusbar.value = statusbar.max - xptonext
+        fancyText.setText(leveltext, `Level ${xplevel}`)
+        skillpoints = savedXP.length > 3 ? savedXP[3] : 0
+        xpMultiplier = 1
+        ghostStepCharges = savedXP.length > 5 ? savedXP[5] : 0
+    } else {
+        xp = 0
+        xplevel = 1
+        xptonext = 30
+        skillpoints = 0
+        xpMultiplier = 1
+        ghostStepCharges = 0
+    }
+
+    if (settings.exists("skillUnlocks")) {
+        let savedSkills = settings.readNumberArray("skillUnlocks")
+        if (savedSkills) {
+            for (let i = 0; i < skills.length && i < savedSkills.length; i++) {
+                skills[i].unlocked = (savedSkills[i] == 1)
+                if (skills[i].unlocked && i != 3 && i != 8) {
+                    applySkillEffect(i)
+                }
+            }
+        }
+    }
+
+    if (settings.exists("pacmanpos")) {
+        let pos = settings.readNumberArray("pacmanpos")
+        if (pos && pos.length >= 2) {
+            cyberPacman.setPosition(pos[0], pos[1])
+        } else {
+            cyberPacman.setPosition(80, 60)
+        }
+    } else {
+        cyberPacman.setPosition(80, 60)
+    }
+
+    if (settings.exists("settings")) {
+        const savedSettings = settings.readNumberArray("settings")
+        showCoordinates = savedSettings[0] == 1
+        showMinimap = savedSettings[1] == 1
+        popup1hidden = savedSettings[2] == 1
+        console1hidden = savedSettings[3] == 1
+        hasRedKey = savedSettings.length > 4 ? savedSettings[4] == 1 : false
+        consoleRemoved = savedSettings.length > 5 ? savedSettings[5] == 1 : false
+    } else {
+        showCoordinates = true
+        showMinimap = true
+        popup1hidden = false
+        console1hidden = false
+        hasRedKey = false
+        consoleRemoved = false
+    }
+
+    if (settings.exists("enemies")) {
+        let enemyData = settings.readNumberArray("enemies")
+        for (let i = 0; i + 4 < enemyData.length; i += 5) {
+            let r = enemyData[i + 3]
+            let c = enemyData[i + 4]
+            roomSpawned[roomIndex(r, c)] = true
+            let e = spawnEnemy(
+                enemyData[i],
+                enemyData[i + 1],
+                enemyData[i + 2],
+                r,
+                c
+            )
+            if (!enemyInRoom(e, currentRoomRow, currentRoomCol)) {
+                e.setFlag(SpriteFlag.Invisible, true)
+                e.unfollow()
+            }
+        }
+    }
+}
+
+function resetProgress() {
+    currentRoomRow = 0
+    currentRoomCol = 0
+    xp = 0
+    xplevel = 1
+    xptonext = 30
+    skillpoints = 0
+    xpMultiplier = 1
+    ghostStepCharges = 0
+    SPEED = 100
+    laser_cooldown = 200
+    laserPierceCount = 0
+    firewallSequenceDelay = 180
+    arenaBoostLevel = 0
+    hasRedKey = false
+    consoleRemoved = false
+    console1hidden = true
+    popup1hidden = true
+    roomSpawned = []
+    roomVisited = []
+    for (let skill of skills) {
+        skill.unlocked = false
+    }
+    settings.writeNumberArray("room", [0, 0])
+    settings.writeNumberArray("pacmanpos", [80, 60])
+    settings.writeNumberArray("skillUnlocks", [])
+    settings.writeNumberArray("xp stuff", [0, 1, 30, 0, 1, 0])
+    settings.writeNumberArray("settings", [showCoordinates ? 1 : 0, showMinimap ? 1 : 0, 1, 1, 0, 0])
+    settings.writeNumberArray("enemies", [])
+    settings.writeNumberArray("roomSpawned", [])
+    settings.writeNumberArray("roomVisited", [])
 }
 
 //on start
@@ -1711,36 +1784,6 @@ minimapSprite.z = -1
 bg = image.create(160, 120)
 bg.fill(1)
 loadRoom(currentRoomRow, currentRoomCol, true)
-// restore player position
-let pos = settings.readNumberArray("pacmanpos")
-if (pos && pos.length == 2) {
-    cyberPacman.setPosition(pos[0], pos[1])
-}
-// restore enemies
-let ed = settings.readNumberArray("enemies")
-if (ed && ed.length > 0 && ed.length % 5 == 0) {
-    sprites.destroyAllSpritesOfKind(SpriteKind.Follower)
-    for (let i = 0; i < ed.length; i += 5) {
-        let e = sprites.create(img`
-        . . . e e e e . . . 
-        . . e e 2 2 e e . . 
-        . e e 2 2 2 2 e e . 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        . e e 2 2 2 2 e e . 
-        . . e e 2 2 e e . . 
-        . . . e e e e . . . 
-        `, SpriteKind.Follower)
-        e.data.roomRow = ed[i]
-        e.data.roomCol = ed[i + 1]
-        e.setPosition(ed[i + 2], ed[i + 3])
-        e.data.speed = ed[i + 4]
-    }
-    rebuildEnemyPaths()
-    updateEnemies()
-}
 game.onUpdateInterval(500, function () {
     if (cyberPacman && (Math.round(cyberPacman.x) != lastSavedX || Math.round(cyberPacman.y) != lastSavedY)) {
         lastSavedX = Math.round(cyberPacman.x)
