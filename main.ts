@@ -59,7 +59,7 @@ function openMenu(state: GameplayState, title: string, items: MenuItem[], bgColo
 
     let isMain = state == "main"
     if (isMain) {
-        scene.setBackgroundImage(drawMainMenuBackground())
+        scene.setBackgroundImage(getMainMenuBackground())
         pauseButton.setFlag(SpriteFlag.Invisible, true)
     } else {
         bg = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
@@ -106,13 +106,30 @@ let mainMenuItems: MenuItem[] = [
     { getLabel: () => "How to Play", action: () => showHowToPlay() }
 ]
 
+let mainMenuBackground: Image = null
+let howToPlayBackground: Image = null
+
+function getMainMenuBackground(): Image {
+    if (!mainMenuBackground) {
+        mainMenuBackground = drawMainMenuBackground()
+    }
+    return mainMenuBackground
+}
+
+function getHowToPlayBackground(): Image {
+    if (!howToPlayBackground) {
+        howToPlayBackground = drawHowToPlayBackground()
+    }
+    return howToPlayBackground
+}
+
 function openMainMenu() {
     openMenu("main", "CYBER CHOMP", mainMenuItems, 1, 9, 15, 2)
 }
 
 function showHowToPlay() {
     openMenu("howto", "HOW TO PLAY", [], 1, 9, 15, 2)
-    scene.setBackgroundImage(drawHowToPlayBackground())
+    scene.setBackgroundImage(getHowToPlayBackground())
     pauseButton.setFlag(SpriteFlag.Invisible, true)
     menuHint = destroyIfExists(menuHint)
 }
@@ -996,7 +1013,7 @@ browserEvents.A.onEvent(browserEvents.KeyEvent.Pressed, function () {
 })
 browserEvents.K.onEvent(browserEvents.KeyEvent.Pressed, function () {
 
-    if (gameplayState == "debug" || minigameActive != "" || gameplayState == "main") {
+    if (gameplayState == "debug" || gameplayState == "howto" || gameplayState == "secret" || minigameActive != "" || gameplayState == "main") {
         return
     }
     sprites.destroyAllSpritesOfKind(SpriteKind.Projectile)
@@ -1949,7 +1966,7 @@ game.onUpdateInterval(500, function () {
 })
 game.onUpdate(function () {
     info.setLife(ghostStepCharges+1)
-    if (gameplayState == "debug" || minigameActive != "" || gameplayState == "skill" || gameplayState == "main" || gameplayState == "pause") {
+    if (isGameplayPaused()) {
         return
     }
     if (!console1hidden && console1 && isClose(cyberPacman, console1, 20)) {
