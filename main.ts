@@ -1147,10 +1147,13 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (isGameplayPaused()) {
         return
     }
+    fireLaser()
+})
+let timesincelaser = -200
+function fireLaser() {
     if (game.runtime() - timesincelaser < currentLaserCooldown()) {
         return
     }
-
     projectile = sprites.createProjectileFromSprite(img`
         . . . . . . . . . . . . . . . .
         . . . . . . . . . . . . . . . .
@@ -1171,8 +1174,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         `, cyberPacman, facingright ? 200 : -200, 0)
     projectile.data.pierceLeft = laserPierceCount
     timesincelaser = game.runtime()
-})
-let timesincelaser = -200
+}
 function drawDungeonMap(canvas: Image, offsetX: number, offsetY: number, cellSize: number, gap: number) {
     for (let a = 0; a <= GRID_SIZE - 1; a++) {
         for (let h = 0; h <= GRID_SIZE - 1; h++) {
@@ -1208,6 +1210,13 @@ function endMinigame(won: boolean) {
     resumeBoss()
     applyPlayerSpeed()
     loadRoom(currentRoomRow, currentRoomCol, true)
+    // make sure the console reappears after a failed Firewall attempt
+    if (currentRoomRow == 2 && currentRoomCol == 1 && !consoleRemoved && console1) {
+        console1hidden = false
+        saveSettings()
+        console1.setFlag(SpriteFlag.Invisible, false)
+        console1.setPosition(100, 30)
+    }
     cyberPacman.setPosition(minigameReturnX, minigameReturnY)
 }
 function getFirewallNodeAt(x: number, y: number) {
@@ -1247,7 +1256,9 @@ browserEvents.A.onEvent(browserEvents.KeyEvent.Pressed, function () {
     }
     if (!console1hidden && console1 && isClose(cyberPacman, console1, 20)) {
         startMinigame("firewall")
+        return
     }
+    fireLaser()
 })
 browserEvents.K.onEvent(browserEvents.KeyEvent.Pressed, function () {
 
@@ -1416,6 +1427,12 @@ function updateEnemies() {
     }
     for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
         if (!enemy || enemy.data.roomRow == null) {
+            continue
+        }
+        // Boss minions chase the player across every room of the boss arena.
+        if (enemy.data.isBossMinion && bossActive && isBossCell(enemy.data.roomRow, enemy.data.roomCol)) {
+            enemy.setFlag(SpriteFlag.Invisible, false)
+            enemy.follow(cyberPacman, enemy.data.speed || 50)
             continue
         }
         if (enemyInRoom(enemy, currentRoomRow, currentRoomCol)) {
@@ -1926,6 +1943,18 @@ function loadRoom(row: number, col: number, grantGrace: boolean) {
     }
     rebuildEnemyPaths()
     updateEnemies()
+    // keep boss minions with the player as they move through boss-arena rooms
+    if (bossPhase == 2 && isBossCell(row, col)) {
+        for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
+            if (enemy && enemy.data.isBossMinion) {
+                enemy.data.roomRow = row
+                enemy.data.roomCol = col
+                enemy.setFlag(SpriteFlag.Invisible, false)
+                enemy.unfollow()
+                enemy.setPosition(cyberPacman.x + 24, cyberPacman.y + 24)
+            }
+        }
+    }
     applyPlayerSpeed()
 }
 function drawDoor(bg: Image, side: number, color: number = 15) {
