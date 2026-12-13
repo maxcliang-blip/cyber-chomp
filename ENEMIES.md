@@ -16,6 +16,9 @@ Enemies are already wired in:
 - The console room `(2, 1)` and the 3×3 boss arena are kept enemy-free.
 - Spawn count is random, from 1 up to `min(2 + floor(distance / 2), 5)`.
 - Enemy speed is `25` (slow tank), `65` (fast rusher), or a random `35–50` (standard).
+- Fast rushers (`speed >= 60`) use the Drone art (61×61 source image) returned by `makeDroneImage()` and cached in `droneEnemyImage`.
+- Drones are scaled to `0.22` with `ScaleAnchor.Middle`, giving a roughly 13×13 px enemy.
+- Because the drone choice is driven by the saved speed value, drones keep their art after save/load.
 
 Change the spawn and speed rolls in `spawnRoomEnemies` to tune difficulty.
 

@@ -644,17 +644,145 @@ function currentLaserCooldown(): number {
 function applyPlayerSpeed() {
     controller.moveSprite(cyberPacman, currentPlayerSpeed(), currentPlayerSpeed())
 }
+let ghostBossImage: Image = null
 function makeBossImage(): Image {
-    let bossImg = image.create(16, 16)
-    bossImg.fillRect(2, 2, 12, 12, 2)
-    bossImg.fillRect(4, 5, 3, 3, 4)
-    bossImg.fillRect(9, 5, 3, 3, 4)
-    bossImg.fillRect(5, 6, 1, 1, 15)
-    bossImg.fillRect(10, 6, 1, 1, 15)
-    bossImg.fillRect(5, 10, 6, 2, 7)
-    bossImg.fillRect(6, 12, 1, 1, 15)
-    bossImg.fillRect(9, 12, 1, 1, 15)
-    return bossImg
+    if (!ghostBossImage) {
+        ghostBossImage = img`
+        .............6666666ffffffffffffffffffff6666666..............
+        ...........66666fffffffffffffffffffffffffffff66666...........
+        ...........66666fffffffffffffffffffffffffffff66666...........
+        ........66666ffffffffffffffffffffffffffffffffff66666.........
+        ........66666ffffffffffffffffffffffffffffffffff66666.........
+        ......66666fffffffffffffffffffffffffffffffffffffff66666......
+        ......66666fffffffffffffffffffffffffffffffffffffff66666......
+        ...66666ffffffffffffffffffffffffffffffffffffffffffff66666....
+        ...66666ffffffffffffffffffffffffffffffffffffffffffff66666....
+        ...666fffffffffffffffffffffffffffffffffffffffffffffffff66....
+        ...666fffffffffffffffffffffffffffffffffffffffffffffffff66....
+        ...666fffffffffffffffffffffffffffffffffffffffffffffffff66....
+        .66666fffffff222222222ffffffffffffffff222222222ffffffff6666..
+        .66666fffffff222222222ffffffffffffffff222222222ffffffff6666..
+        .66ffffffff222222222222222fffffffff222222222222222fffffff66..
+        .66ffffffff222222222222222fffffffff222222222222222fffffff66..
+        666ffffffff222226666222222fffffffff222226666622222fffffff6666
+        666ffffffff222226666222222fffffffff222226666622222fffffff6666
+        6ffffffffff222226666222222fffffffff222226666622222fffffffff66
+        6ffffffffff222226666222222fffffffff222226666622222fffffffff66
+        6ffffffffff222222222222222fffffffff222222222222222fffffffff66
+        6ffffffffff222222222222222fffffffff222222222222222fffffffff66
+        6ffffffffffff222222222ffffffffffffffff222222222ffffffffffff66
+        6ffffffffffff222222222ffffffffffffffff222222222ffffffffffff66
+        6ffffffffffff222222222ffffffffffffffff222222222ffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        6ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff66
+        666ffffffffffffffffffffffffffffffffffffffffffffffffffffff6666
+        666ffffffffffffffffffffffffffffffffffffffffffffffffffffff6666
+        .66ffffffff66666ffffffffff6666ffffffffff66666ffffffffff6666..
+        .66ffffffff66666ffffffffff6666ffffffffff66666ffffffffff6666..
+        .66666fffff6666666ffffffff666666ffffffff6666666ffffffff66....
+        .66666fffff6666666ffffffff666666ffffffff6666666ffffffff66....
+        ...666fffff66...66ffffffff66..66ffffffff66...66fffff66666....
+        ...666fffff666..66ffffffff66..66ffffffff66..666fffff66666....
+        ...6666666666...666666666666..666666666666...6666666666......
+        `
+    }
+    return ghostBossImage
+}
+
+let droneEnemyImage: Image = null
+function makeDroneImage(): Image {
+    if (!droneEnemyImage) {
+        droneEnemyImage = img`
+        fffffffff666666.......6666fffffff6666.......666666fffffffff6.
+        fffffffff666666.......6666fffffff6666.......666666fffffffff6.
+        ffff2222fff666666...6666ffff222ffff6666...666666fff2222ffff6.
+        ffff2222fff666666...6666ffff222ffff6666...666666fff2222ffff6.
+        ff222266222ff666666666ffff2222222ffff666666666ff222662222ff6.
+        ff222266222ff666666666ffff2222222ffff666666666ff222662222ff6.
+        ff22666662222ffff66fffff22226662222fffff66ffff22226666622ff6.
+        ff22666662222ffff66fffff22226662222fffff66ffff22226666622ff6.
+        ff2266ff62222fffffffff222266fff662222fffffffff22226ff6622ff6.
+        ff2266ff62222fffffffff222266fff662222fffffffff22226ff6622ff6.
+        ff2266ff62222fffffffff222266fff662222fffffffff22226ff6622ff6.
+        ff2266ff62222fffffffff222266fff662222fffffffff22226ff6622ff6.
+        ff222266222fffffffffff222222666222222fffffffffff222662222ff6.
+        ff222266222fffffffffff222222666222222fffffffffff222662222ff6.
+        ffff2222ffffffffffffffff22222222222ffffffffffffffff2222ffff6.
+        ffff2222ffffffffffffffff22222222222ffffffffffffffff2222ffff6.
+        ffffffffffffffffffffffffff2222222ffffffffffffffffffffffffff6.
+        ffffffffffffffffffffffffff2222222ffffffffffffffffffffffffff6.
+        66ffffffffffffffffffffffffff111ffffffffffffffffffffffffff666.
+        66ffffffffffffffffffffffffff111ffffffffffffffffffffffffff666.
+        6666ffffffffffffffffffffffff111ffffffffffffffffffffffff6666..
+        6666ffffffffffffffffffffffff111ffffffffffffffffffffffff6666..
+        ..6666fffffffffffffffffffffffffffffffffffffffffffffff6666....
+        ..6666fffffffffffffffffffffffffffffffffffffffffffffff6666....
+        ....66666fffffffffffffffffffffffffffffffffffffffff66666......
+        ....66666fffffffffffffffffffffffffffffffffffffffff66666......
+        ......666fffffffffffffffffff222fffffffffffffffffff666........
+        ......666fffffffffffffffffff222fffffffffffffffffff666........
+        ......66ffffffffffffffffffff222ffffffffffffffffffff66........
+        ....6666ffffffffffffffffffff222ffffffffffffffffffff6666......
+        ....6666ffffffffffffffffffff222ffffffffffffffffffff6666......
+        ..6666ffffffffffffffffffffff222ffffffffffffffffffffff6666....
+        ..6666ffffffffffffffffffffff222ffffffffffffffffffffff6666....
+        6666ffffffffffffffffffffffff222ffffffffffffffffffffffff6666..
+        6666ffffffffffffffffffffffff222ffffffffffffffffffffffff6666..
+        66fffffffffffffffffffffffffffffffffffffffffffffffffffffff666.
+        66fffffffffffffffffffffffffffffffffffffffffffffffffffffff666.
+        fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6.
+        fffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6.
+        ffffffffffffffffffffffff66666666666ffffffffffffffffffffffff6.
+        ffffffffffffffffffffffff66666666666ffffffffffffffffffffffff6.
+        66ffffffffffffffffffff6666fffffff6666ffffffffffffffffffff666.
+        66ffffffffffffffffffff6666fffffff6666ffffffffffffffffffff666.
+        6666ffffffffffffffff6666fffffffffff6666ffffffffffffffff6666..
+        6666ffffffffffffffff6666fffffffffff6666ffffffffffffffff6666..
+        ..666666fffffffffff666fffffffffffffff666fffffffffff666666....
+        ..666666fffffffffff666fffffffffffffff666fffffffffff666666....
+        ......66666ffffff666fffffffffffffffffff666ffffff66666........
+        ......66666ffffff666fffffffffffffffffff666ffffff66666........
+        .........6666666666fffffffffffffffffffff6666666666...........
+        .........6666666666fffffffffffffffffffff6666666666...........
+        ...............66fffffffffffffffffffffffff66.................
+        ...............66fffffffffffffffffffffffff66.................
+        ...............6666fffffffffffffffffffff6666.................
+        ...............6666fffffffffffffffffffff6666.................
+        .................66666fffffffffffffff66666...................
+        .................66666fffffffffffffff66666...................
+        ....................6666666666666666666......................
+        ....................6666666666666666666......................
+        ..........................6666666............................
+        .............................................................
+        `
+    }
+    return droneEnemyImage
 }
 
 function startBossFight() {
@@ -666,6 +794,7 @@ function startBossFight() {
     bossHP = BOSS_MAX_HP
     sprites.destroyAllSpritesOfKind(SpriteKind.BossShot)
     boss = sprites.create(makeBossImage(), SpriteKind.Boss)
+    boss.setScale(0.3, ScaleAnchor.Middle)
     boss.setPosition(80, 85)
     bossHpText = makeHudText("BOSS HP: " + bossHP + "/" + BOSS_MAX_HP, 80, 8, 15, SpriteKind.Hud)
     bossNextShotAt = game.runtime() + 1500
@@ -756,7 +885,7 @@ function hitPlayer(attacker: Sprite) {
         ghostStepCharges -= 1
         saveXP() 
         playerGraceUntil = game.runtime() + 1500
-        if (attacker) {
+        if (attacker && attacker.kind() != SpriteKind.Boss) {
             sprites.destroy(attacker)
         }
         return
@@ -1340,18 +1469,24 @@ function currentFirewallSequence() {
 }
 
 function spawnEnemy(x: number, y: number, speed: number, row: number, col: number) {
-    enemy4 = sprites.create(img`
-        . . . e e e e . . . 
-        . . e e 2 2 e e . . 
-        . e e 2 2 2 2 e e . 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        e e 2 2 2 2 2 2 e e 
-        . e e 2 2 2 2 e e . 
-        . . e e 2 2 e e . . 
-        . . . e e e e . . . 
-        `, SpriteKind.Follower)
+    let isDrone = speed >= 60
+    if (isDrone) {
+        enemy4 = sprites.create(makeDroneImage(), SpriteKind.Follower)
+        enemy4.setScale(0.22, ScaleAnchor.Middle)
+    } else {
+        enemy4 = sprites.create(img`
+            . . . e e e e . . . 
+            . . e e 2 2 e e . . 
+            . e e 2 2 2 2 e e . 
+            e e 2 2 2 2 2 2 e e 
+            e e 2 2 2 2 2 2 e e 
+            e e 2 2 2 2 2 2 e e 
+            e e 2 2 2 2 2 2 e e 
+            . e e 2 2 2 2 e e . 
+            . . e e 2 2 e e . . 
+            . . . e e e e . . . 
+            `, SpriteKind.Follower)
+    }
     enemy4.setPosition(x, y)
     enemy4.data.speed = speed
     enemy4.data.roomRow = row

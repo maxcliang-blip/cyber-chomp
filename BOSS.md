@@ -9,8 +9,9 @@
 - The arena entrance is `(8, 7)`.
 - The boss only spawns once per run.
 
-## Placeholder Boss
-- The boss uses a simple 16x16 generated sprite for now.
+## Ghost Boss
+- The boss uses the Ghost art (61×62 source image) returned by `makeBossImage()` and cached in `ghostBossImage`.
+- The sprite is scaled to `0.3` with `ScaleAnchor.Middle`, giving a roughly 18×18 px boss.
 - It is its own sprite kind: `SpriteKind.Boss`.
 - Boss shots use `SpriteKind.BossShot`.
 
@@ -22,6 +23,7 @@
 - The boss fires aimed shots. Its fire rate increases as it loses HP.
 - Touching the boss or a boss shot triggers normal player-hit logic:
   - `Ghost Step` / `Backup Shield` can absorb the hit.
+  - Absorbing a boss hit does not destroy the boss.
   - Otherwise, it is game over.
 - While the boss is active, the player cannot leave the boss arena.
 - Defeating the boss shows `BOSS DEFEATED` and ends the game with a win.
