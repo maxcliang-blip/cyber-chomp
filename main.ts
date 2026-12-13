@@ -565,6 +565,10 @@ let bossMaxHP = 12
 let bossNextShotAt = 0
 let bossNextMinionAt = 0
 let bossDamageGuardUntil = 0
+let bossDodgeUntil = 0
+let bossNextDodgeAt = 0
+let bossDodgeDirX = 0
+let bossDodgeDirY = 0
 function renderSkillTree(background: Image) {
     let canvas = background.clone()
     fancyText.draw("SP: " + skillpoints, canvas, 4, 4, 0, 15, fancyText.bold_sans_7)
@@ -851,6 +855,7 @@ function startBossFight() {
     bossHpText = makeHudText("GHOST HP: " + bossHP + "/" + bossMaxHP, 80, 8, 15, SpriteKind.Hud)
     bossNextShotAt = game.runtime() + 1500
     bossDamageGuardUntil = game.runtime() + 900
+    bossNextDodgeAt = game.runtime() + 2000
 }
 function pauseBoss() {
     if (!bossActive || !boss) {
@@ -880,6 +885,20 @@ function damageBoss(amount: number) {
     bossHP -= amount
     if (bossHP < 0) {
         bossHP = 0
+    }
+    // reactive dodge when hit
+    if (bossActive && boss && Math.randomRange(0, 100) < 40) {
+        bossDodgeUntil = game.runtime() + 900
+        let dx = boss.x - cyberPacman.x
+        let dy = boss.y - cyberPacman.y
+        let dist = Math.sqrt(dx * dx + dy * dy)
+        if (dist > 0) {
+            bossDodgeDirX = dx / dist
+            bossDodgeDirY = dy / dist
+        } else {
+            bossDodgeDirX = Math.randomRange(-10, 10) / 10
+            bossDodgeDirY = Math.randomRange(-10, 10) / 10
+        }
     }
     if (bossHpText) {
         fancyText.setText(bossHpText, bossLabel() + " HP: " + bossHP + "/" + bossMaxHP)
@@ -913,6 +932,7 @@ function startDroneBossPhase() {
     bossNextShotAt = game.runtime() + 1800
     bossNextMinionAt = game.runtime() + 4000
     bossDamageGuardUntil = game.runtime() + 1400
+    bossNextDodgeAt = game.runtime() + 2000
     playerGraceUntil = game.runtime() + 1800
     spawnBossMinions(2)
 }
@@ -943,7 +963,33 @@ function updateBoss() {
     }
     let missing = bossMaxHP - bossHP
     let bossSpeed = bossPhase == 2 ? 75 + missing * 4 : 60 + missing * 6
-    boss.follow(cyberPacman, bossSpeed)
+
+    // periodically decide to dodge away from the player
+    if (game.runtime() >= bossNextDodgeAt && game.runtime() >= bossDodgeUntil) {
+        let dodgeChance = bossPhase == 2 ? 35 : 25
+        if (Math.randomRange(0, 100) < dodgeChance) {
+            bossDodgeUntil = game.runtime() + 1000
+            let dx = boss.x - cyberPacman.x
+            let dy = boss.y - cyberPacman.y
+            let dist = Math.sqrt(dx * dx + dy * dy)
+            if (dist > 0) {
+                bossDodgeDirX = dx / dist
+                bossDodgeDirY = dy / dist
+            } else {
+                bossDodgeDirX = Math.randomRange(-10, 10) / 10
+                bossDodgeDirY = Math.randomRange(-10, 10) / 10
+            }
+        }
+        bossNextDodgeAt = game.runtime() + 2000
+    }
+
+    if (game.runtime() < bossDodgeUntil) {
+        // dodge: move away from the player (or in the picked strafe direction)
+        let dodgeSpeed = bossSpeed * 1.4
+        boss.setVelocity(bossDodgeDirX * dodgeSpeed, bossDodgeDirY * dodgeSpeed)
+    } else {
+        boss.follow(cyberPacman, bossSpeed)
+    }
     if (boss.x < 12) {
         boss.x = 12
     }
