@@ -115,7 +115,6 @@ function showHowToPlay() {
     scene.setBackgroundImage(drawHowToPlayBackground())
     pauseButton.setFlag(SpriteFlag.Invisible, true)
     menuHint = destroyIfExists(menuHint)
-    menuHint = makeHudText("Enter/A: back", 80, 111, 15, SpriteKind.Hud)
 }
 
 function startFromMainMenu() {
@@ -199,8 +198,8 @@ function drawMainMenuBackground(): Image {
         m.fillRect(dx, 34, 2, 2, 4)
     }
     m.drawLine(16, 40, SCREEN_WIDTH - 16, 40, 9)
-    fancyText.draw("ESCAPE THE DUNGEON", m, 40, 22, 0, 9, fancyText.bold_sans_7)
-    fancyText.draw("GOAL: FIREWALL THEN BOSS", m, 20, 84, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("ESCAPE THE DUNGEON", m, 22, 22, 0, 9, fancyText.bold_sans_7)
+    fancyText.draw("GOAL: FIREWALL TO BOSS", m, 10, 84, 0, 2, fancyText.bold_sans_7)
     m.drawTransparentImage(makeMenuPac(), 6, 6)
     m.drawTransparentImage(makeMenuGhost(2), 137, 6)
     m.drawTransparentImage(makeMenuGhost(6), 149, 10)
@@ -210,13 +209,15 @@ function drawMainMenuBackground(): Image {
 function drawHowToPlayBackground(): Image {
     let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
     drawMenuGrid(m)
-    fancyText.draw("MOVE: ARROWS   FIRE: SPACE/A", m, 7, 34, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("SKILL TREE: K", m, 7, 45, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("GOAL: BEAT FIREWALL FOR", m, 7, 58, 0, 2, fancyText.bold_sans_7)
-    fancyText.draw("THE RED KEY, THEN THE BOSS.", m, 7, 68, 0, 2, fancyText.bold_sans_7)
-    fancyText.draw("STORY: DRONE & GHOST WERE", m, 7, 82, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("PAC-MAN'S FRIENDS. A FIGHT", m, 7, 92, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("GOT THEM ALL EXPELLED.", m, 7, 102, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("MOVE: ARROWS", m, 7, 30, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("FIRE: SPACE/A", m, 7, 39, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("BACK: ENTER  SKILLS: K", m, 7, 48, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("GET THE RED KEY IN", m, 7, 60, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("FIREWALL, THEN BEAT", m, 7, 69, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("THE BOSS.", m, 7, 78, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("DRONE & GHOST WERE", m, 7, 88, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("PAC-MAN'S OLD FRIENDS.", m, 7, 97, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("BIG FIGHT. ALL EXPELLED.", m, 7, 106, 0, 15, fancyText.bold_sans_7)
     return m
 }
 
