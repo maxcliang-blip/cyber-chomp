@@ -559,7 +559,12 @@ let bossActive = false
 let bossDefeated = false
 let bossHP = 0
 let BOSS_MAX_HP = 12
+let DRONE_BOSS_MAX_HP = 20
+let bossPhase = 0
+let bossMaxHP = 12
 let bossNextShotAt = 0
+let bossNextMinionAt = 0
+let bossDamageGuardUntil = 0
 function renderSkillTree(background: Image) {
     let canvas = background.clone()
     fancyText.draw("SP: " + skillpoints, canvas, 4, 4, 0, 15, fancyText.bold_sans_7)
@@ -785,19 +790,67 @@ function makeDroneImage(): Image {
     return droneEnemyImage
 }
 
+let miniDroneImage: Image = null
+function makeMiniDroneImage(): Image {
+    if (!miniDroneImage) {
+        miniDroneImage = makeDroneImage().clone()
+        miniDroneImage.replace(2, 8)
+    }
+    return miniDroneImage
+}
+
+let bossShotImage: Image = null
+function makeBossShotImage(): Image {
+    if (!bossShotImage) {
+        bossShotImage = img`
+            . 7 7 7 .
+            7 1 1 1 7
+            7 1 8 1 7
+            7 1 1 1 7
+            . 7 7 7 .
+            `
+    }
+    return bossShotImage
+}
+
+function bossLabel(): string {
+    return bossPhase == 2 ? "DRONE" : "GHOST"
+}
+
+function destroyBossMinions() {
+    for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
+        if (enemy && enemy.data.isBossMinion) {
+            sprites.destroy(enemy)
+        }
+    }
+}
+
+function spawnBossMinions(count: number) {
+    for (let i = 0; i < count; i++) {
+        let mx = (i % 2 == 0) ? 20 : SCREEN_WIDTH - 20
+        let my = (Math.floor(i / 2) % 2 == 0) ? 20 : SCREEN_HEIGHT - 20
+        let minion = spawnEnemy(mx, my, 52, currentRoomRow, currentRoomCol)
+        minion.data.isBossMinion = true
+    }
+}
+
 function startBossFight() {
     if (bossActive || bossDefeated) {
         return
     }
     gameplayState = "boss"
     bossActive = true
-    bossHP = BOSS_MAX_HP
+    bossPhase = 1
+    bossMaxHP = BOSS_MAX_HP
+    bossHP = bossMaxHP
     sprites.destroyAllSpritesOfKind(SpriteKind.BossShot)
+    destroyBossMinions()
     boss = sprites.create(makeBossImage(), SpriteKind.Boss)
     boss.setScale(0.3, ScaleAnchor.Middle)
     boss.setPosition(80, 85)
-    bossHpText = makeHudText("BOSS HP: " + bossHP + "/" + BOSS_MAX_HP, 80, 8, 15, SpriteKind.Hud)
+    bossHpText = makeHudText("GHOST HP: " + bossHP + "/" + bossMaxHP, 80, 8, 15, SpriteKind.Hud)
     bossNextShotAt = game.runtime() + 1500
+    bossDamageGuardUntil = game.runtime() + 900
 }
 function pauseBoss() {
     if (!bossActive || !boss) {
@@ -821,7 +874,7 @@ function resumeBoss() {
     }
 }
 function damageBoss(amount: number) {
-    if (!bossActive || bossDefeated) {
+    if (!bossActive || bossDefeated || game.runtime() < bossDamageGuardUntil) {
         return
     }
     bossHP -= amount
@@ -829,27 +882,68 @@ function damageBoss(amount: number) {
         bossHP = 0
     }
     if (bossHpText) {
-        fancyText.setText(bossHpText, "BOSS HP: " + bossHP + "/" + BOSS_MAX_HP)
+        fancyText.setText(bossHpText, bossLabel() + " HP: " + bossHP + "/" + bossMaxHP)
     }
     if (bossHP == 0) {
-        defeatBoss()
+        if (bossPhase == 1) {
+            startDroneBossPhase()
+        } else {
+            defeatBoss()
+        }
     }
+}
+function startDroneBossPhase() {
+    bossPhase = 2
+    bossMaxHP = DRONE_BOSS_MAX_HP
+    bossHP = bossMaxHP
+    sprites.destroyAllSpritesOfKind(SpriteKind.BossShot)
+    boss = destroyIfExists(boss)
+    destroyBossMinions()
+    boss = sprites.create(makeDroneImage(), SpriteKind.Boss)
+    boss.setScale(0.45, ScaleAnchor.Middle)
+    boss.setPosition(80, 55)
+    if (bossHpText) {
+        fancyText.setText(bossHpText, "DRONE HP: " + bossHP + "/" + bossMaxHP)
+    }
+    let banner = makeHudText("DRONE BOSS ONLINE", 80, 55, 15, SpriteKind.Hud)
+    control.runInBackground(function () {
+        pause(1100)
+        banner = destroyIfExists(banner)
+    })
+    bossNextShotAt = game.runtime() + 1800
+    bossNextMinionAt = game.runtime() + 4000
+    bossDamageGuardUntil = game.runtime() + 1400
+    playerGraceUntil = game.runtime() + 1800
+    spawnBossMinions(2)
 }
 function defeatBoss() {
     bossActive = false
     bossDefeated = true
+    bossPhase = 0
     sprites.destroyAllSpritesOfKind(SpriteKind.BossShot)
+    destroyBossMinions()
     boss = destroyIfExists(boss)
     bossHpText = destroyIfExists(bossHpText)
     game.splash("BOSS DEFEATED")
     resetProgress()
     game.over(true)
 }
+function fireBossSpread(dx: number, dy: number, count: number, spread: number, speed: number) {
+    let base = Math.atan2(dy, dx)
+    let start = base - spread * (count - 1) / 2
+    for (let i = 0; i < count; i++) {
+        let angle = start + spread * i
+        let shot = sprites.createProjectileFromSprite(makeBossShotImage(), boss, Math.cos(angle) * speed, Math.sin(angle) * speed)
+        shot.setKind(SpriteKind.BossShot)
+    }
+}
 function updateBoss() {
     if (!bossActive || !boss || gameOverTriggered || isGameplayPaused()) {
         return
     }
-    boss.follow(cyberPacman, 45 + (BOSS_MAX_HP - bossHP) * 5)
+    let missing = bossMaxHP - bossHP
+    let bossSpeed = bossPhase == 2 ? 75 + missing * 4 : 60 + missing * 6
+    boss.follow(cyberPacman, bossSpeed)
     if (boss.x < 12) {
         boss.x = 12
     }
@@ -862,18 +956,33 @@ function updateBoss() {
     if (boss.y > SCREEN_HEIGHT - 12) {
         boss.y = SCREEN_HEIGHT - 12
     }
+    if (bossPhase == 2 && game.runtime() >= bossNextMinionAt) {
+        let minionCount = 0
+        for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
+            if (enemy && enemy.data.isBossMinion) {
+                minionCount += 1
+            }
+        }
+        if (minionCount < 3) {
+            spawnBossMinions(1)
+        }
+        bossNextMinionAt = game.runtime() + 8000
+    }
     if (game.runtime() >= bossNextShotAt) {
         let shotDX = cyberPacman.x - boss.x
         let shotDY = cyberPacman.y - boss.y
         let shotDist = Math.sqrt(shotDX * shotDX + shotDY * shotDY)
         if (shotDist > 0) {
-            let shot = sprites.createProjectileFromSprite(img`
-                . 4 .
-                4 7 4
-                . 4 .
-                `, boss, shotDX / shotDist * 90, shotDY / shotDist * 90)
-            shot.setKind(SpriteKind.BossShot)
-            bossNextShotAt = game.runtime() + Math.max(650, 1400 - (BOSS_MAX_HP - bossHP) * 80)
+            let dx = shotDX / shotDist
+            let dy = shotDY / shotDist
+            if (bossPhase == 2) {
+                fireBossSpread(dx, dy, 3, 0.20, 105)
+                bossNextShotAt = game.runtime() + Math.max(450, 950 - missing * 45)
+            } else {
+                let shots = missing >= 8 ? 3 : (missing >= 4 ? 2 : 1)
+                fireBossSpread(dx, dy, shots, 0.16, 95)
+                bossNextShotAt = game.runtime() + Math.max(500, 1200 - missing * 65)
+            }
         }
     }
 }
@@ -1071,7 +1180,7 @@ function drawDungeonMap(canvas: Image, offsetX: number, offsetY: number, cellSiz
             if (bits > 0 && roomVisited[roomIndex(a, h)] == true) {
                 x = offsetX + h * (cellSize + gap)
                 y = offsetY + a * (cellSize + gap)
-                canvas.fillRect(x, y, cellSize, cellSize, (a == currentRoomRow && h == currentRoomCol) ? 4 : (isBossCell(a, h) ? 2 : 1))
+                canvas.fillRect(x, y, cellSize, cellSize, (a == currentRoomRow && h == currentRoomCol) ? 4 : (isBossCell(a, h) ? 8 : 1))
                 if ((bits & 1) == 0) {
                     canvas.drawLine(x, y, x + cellSize - 1, y, 15)
                 }
@@ -1469,24 +1578,8 @@ function currentFirewallSequence() {
 }
 
 function spawnEnemy(x: number, y: number, speed: number, row: number, col: number) {
-    let isDrone = speed >= 60
-    if (isDrone) {
-        enemy4 = sprites.create(makeDroneImage(), SpriteKind.Follower)
-        enemy4.setScale(0.22, ScaleAnchor.Middle)
-    } else {
-        enemy4 = sprites.create(img`
-            . . . e e e e . . . 
-            . . e e 2 2 e e . . 
-            . e e 2 2 2 2 e e . 
-            e e 2 2 2 2 2 2 e e 
-            e e 2 2 2 2 2 2 e e 
-            e e 2 2 2 2 2 2 e e 
-            e e 2 2 2 2 2 2 e e 
-            . e e 2 2 2 2 e e . 
-            . . e e 2 2 e e . . 
-            . . . e e e e . . . 
-            `, SpriteKind.Follower)
-    }
+    enemy4 = sprites.create(makeMiniDroneImage(), SpriteKind.Follower)
+    enemy4.setScale(0.17, ScaleAnchor.Middle)
     enemy4.setPosition(x, y)
     enemy4.data.speed = speed
     enemy4.data.roomRow = row
@@ -1904,7 +1997,7 @@ function saveEnemies() {
     settings.writeNumberArray("roomVisited", roomVisited.map(v => v ? 1 : 0))
     let enemyData: number[] = []
     for (let enemy of sprites.allOfKind(SpriteKind.Follower)) {
-        if (enemy && enemy.data.roomRow != null) {
+        if (enemy && enemy.data.roomRow != null && !enemy.data.isBossMinion) {
             enemyData.push(Math.round(enemy.x))
             enemyData.push(Math.round(enemy.y))
             enemyData.push(enemy.data.speed || 40)
