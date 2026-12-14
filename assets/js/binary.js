@@ -1,5 +1,5 @@
 // meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.27/---simulator","cdnUrl":"https://cdn.makecode.com","version":"0.0.0","target":"arcade","targetVersion":"4.1.27"}
-// total=3293599 new=81.67% cached=0.00% other=18.33%
+// total=3293727 new=81.67% cached=0.00% other=18.33%
 (function (ectx) {
 'use strict';
 const runtime = ectx.runtime;
@@ -71,7 +71,7 @@ const _hex15207 = pxsim.BufferMethods.createBufferFromHex("870408000700000010110
 const _hex15209 = pxsim.BufferMethods.createBufferFromHex("8704080007000000c0cc00002c220c002222c2002222220c20222202222422004222020020220000")
 const _hex15897 = pxsim.BufferMethods.createBufferFromHex("87043d003e0000000000000000000000666666666666666666666666666666666666660600000000000000000000666666ffffffffffffffffffffffffffffffffff6f6666060000000000000000666666ffffffffffffffffffffffffffffffffff6f666606000000000060666666ffffffffffffffffffffffffffffffffffffffffff6f66660000000060666666ffffffffffffffffffffffffffffffffffffffffff6f66660000000060666666ffffffffffffffffffffffffffffffffffffffffff6f66660000006066f6ffffffffffffffffffffffffffffffffffffffffffffffffff6f0000006066f6ffffffffffffffffffffffffffffffffffffffffffffffffff6f00006066f6ffffffffffffffffffffffffffffffffffffffffffffffffffff6f00006066f6ffffffffffffffffffffffffffffffffffffffffffffffffffff6f00006066f6ffffffffffffffffffffffffffffffffffffffffffffffffffff6f006066f6ffffffff22222222ffffffffffffffffffffffffffffffff6f666666006066f6ffffffff22222222ffffffffffffffffffffffffffffffff6f6666660066f6ffffffff222222222222f2ffffffffffffffffffffffffffff6f6606060066f6ffffffff222222222222f2ffffffffffffffffffffffffffff6f6606000066f6ffffffff222222222222f2ffffffffffffffffffffffffffff6f66060000f6ffffffffff222266662222f2ffffffffffffffffffffffffffffff6f666600f6ffffffffff222266662222f2ffffffffffffffffffffffffffffff6f666600f6ffffffffff222266662222f2ffffffffffffffffffffffffffffffffff6f00f6ffffffffff222266662222f2ffffffffffffffffffffffffffffffffff6f00ffffffffffff222222222222f2ffffffffffffffffffffffffffffffffff6f00ffffffffffff222222222222f2ffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffffffffffffffffffffffffffffffffffffffffffff6f66666600ffffffffffffffffffffffffffffffffffffffffffffffffffffff6f66666600ffffffffffffffffffffffffffffffffffffffffffffffffffffff6f66060000ffffffffffffffffffffffffffffffffffffffffffffffffffffff6f66060000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f666600ffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f666600ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00ffffffffffff222222222222f2ffffffffffffffffffffffffffffffffff6f00ffffffffffff222222222222f2ffffffffffffffffffffffffffffffffff6f00f6ffffffffff222266662222f2ffffffffffffffffffffffffffff6f66666600f6ffffffffff222266662222f2ffffffffffffffffffffffffffff6f66666600f6ffffffffff222266662222f2ffffffffffffffffffffffffffff6f66060000f6ffffffffff222266662222f2ffffffffffffffffffffffffffff6f66060000f6ffffffffff222266662222f2ffffffffffffffffffffffffffff6f6606060066f6ffffffff222222222222f2ffffffffffffffffffffffffffffff6f66660066f6ffffffff222222222222f2ffffffffffffffffffffffffffffff6f6666006066f6ffffffff22222222ffffffffffffffffffffffffffffffffffffff6f006066f6ffffffff22222222ffffffffffffffffffffffffffffffffffffff6f006066f6ffffffff22222222ffffffffffffffffffffffffffffffffffffff6f00006066f6ffffffffffffffffffffffffffffffffffffffffffffffffffff6f00006066f6ffffffffffffffffffffffffffffffffffffffffffffffffffff6f0000006066f6ffffffffffffffffffffffffffffffffffffffffffffffff6f660000006066f6ffffffffffffffffffffffffffffffffffffffffffffffff6f660000006066f6ffffffffffffffffffffffffffffffffffffffffffffffff6f660000000060666666ffffffffffffffffffffffffffffffffffffffff6f6666060000000060666666ffffffffffffffffffffffffffffffffffffffff6f66660600000000000000666666ffffffffffffffffffffffffffffffffff6f6606000000000000000000666666ffffffffffffffffffffffffffffffffff6f660600000000000000000000006666666666666666666666666666666666666606000000000000000000000000666666666666666666666666666666666666660600000000")
 const _hex18463 = pxsim.BufferMethods.createBufferFromHex("870401000100000001000000")
-const _hex21917 = pxsim.BufferMethods.createBufferFromHex("87041000100000000000000000000000000000000000000000000000000000000000000000000000000010233201000000001023320100000000102332010000000010233201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
+const _hex21917 = pxsim.BufferMethods.createBufferFromHex("8704100013000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001023321123020000000000001023321123020000000000001023321123020000000000001023321123020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")
 const _hex21920 = pxsim.BufferMethods.createBufferFromHex("870410000f0000000000000000000000000000000000000000002013310200000000201331020000000020133102000000002013310200000000201331020000000020133102000000002013310200000000201331020000000020133102000000002013310200000000201331020000000020133102000000000000000000000000000000000000")
 const _hex25788 = pxsim.BufferMethods.createBufferFromHex("87040100010000000f000000")
 const _hex25790 = pxsim.BufferMethods.createBufferFromHex("8704010002000000ff000000")
@@ -4821,7 +4821,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6169.info = {"start":55597,"length":214,"line":1560,"column":56,"endLine":1569,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6169.info = {"start":55729,"length":214,"line":1563,"column":56,"endLine":1572,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6169_mk(s) {
     checkStack(s.depth);
@@ -4941,7 +4941,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6188.info = {"start":55869,"length":361,"line":1570,"column":56,"endLine":1581,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6188.info = {"start":56001,"length":361,"line":1573,"column":56,"endLine":1584,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6188_mk(s) {
     checkStack(s.depth);
@@ -4984,7 +4984,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6218.info = {"start":62024,"length":39,"line":1762,"column":55,"endLine":1764,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6218.info = {"start":62156,"length":39,"line":1765,"column":55,"endLine":1767,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6218_mk(s) {
     checkStack(s.depth);
@@ -5070,7 +5070,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6223.info = {"start":62123,"length":394,"line":1765,"column":58,"endLine":1781,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","enemy"]}
+inline__P6223.info = {"start":62255,"length":394,"line":1768,"column":58,"endLine":1784,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","enemy"]}
 
 function inline__P6223_mk(s) {
     checkStack(s.depth);
@@ -5128,7 +5128,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6245.info = {"start":62573,"length":105,"line":1782,"column":54,"endLine":1787,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","bossSprite"]}
+inline__P6245.info = {"start":62705,"length":105,"line":1785,"column":54,"endLine":1790,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","bossSprite"]}
 
 function inline__P6245_mk(s) {
     checkStack(s.depth);
@@ -5180,7 +5180,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6254.info = {"start":62738,"length":99,"line":1788,"column":58,"endLine":1793,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","shot"]}
+inline__P6254.info = {"start":62870,"length":99,"line":1791,"column":58,"endLine":1796,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["player2","shot"]}
 
 function inline__P6254_mk(s) {
     checkStack(s.depth);
@@ -5740,7 +5740,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6267.info = {"start":63124,"length":1779,"line":1802,"column":72,"endLine":1856,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["x","y"]}
+inline__P6267.info = {"start":63256,"length":1779,"line":1805,"column":72,"endLine":1859,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["x","y"]}
 
 function inline__P6267_mk(s) {
     checkStack(s.depth);
@@ -5827,7 +5827,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6381.info = {"start":64368,"length":23,"line":1839,"column":61,"endLine":1839,"endColumn":84,"fileName":"main.ts","functionName":"inline","argumentNames":["s"]}
+inline__P6381.info = {"start":64500,"length":23,"line":1842,"column":61,"endLine":1842,"endColumn":84,"fileName":"main.ts","functionName":"inline","argumentNames":["s"]}
 
 function inline__P6381_mk(s) {
     checkStack(s.depth);
@@ -6024,7 +6024,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6422.info = {"start":64958,"length":479,"line":1858,"column":26,"endLine":1875,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["x","y"]}
+inline__P6422.info = {"start":65090,"length":479,"line":1861,"column":26,"endLine":1878,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["x","y"]}
 
 function inline__P6422_mk(s) {
     checkStack(s.depth);
@@ -6122,7 +6122,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6481.info = {"start":68039,"length":188,"line":1953,"column":58,"endLine":1962,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["bossSprite","laser"]}
+inline__P6481.info = {"start":68171,"length":188,"line":1956,"column":58,"endLine":1965,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["bossSprite","laser"]}
 
 function inline__P6481_mk(s) {
     checkStack(s.depth);
@@ -6378,7 +6378,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6495.info = {"start":68291,"length":1216,"line":1963,"column":62,"endLine":2008,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["enemy7","laser"]}
+inline__P6495.info = {"start":68423,"length":1216,"line":1966,"column":62,"endLine":2011,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":["enemy7","laser"]}
 
 function inline__P6495_mk(s) {
     checkStack(s.depth);
@@ -6421,7 +6421,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6621.info = {"start":72062,"length":36,"line":2073,"column":56,"endLine":2073,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6621.info = {"start":72194,"length":36,"line":2076,"column":56,"endLine":2076,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6621_mk(s) {
     checkStack(s.depth);
@@ -6453,7 +6453,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6626.info = {"start":72156,"length":36,"line":2074,"column":56,"endLine":2074,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6626.info = {"start":72288,"length":36,"line":2077,"column":56,"endLine":2077,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6626_mk(s) {
     checkStack(s.depth);
@@ -6485,7 +6485,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6631.info = {"start":72250,"length":36,"line":2075,"column":56,"endLine":2075,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6631.info = {"start":72382,"length":36,"line":2078,"column":56,"endLine":2078,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6631_mk(s) {
     checkStack(s.depth);
@@ -6517,7 +6517,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6636.info = {"start":72344,"length":36,"line":2076,"column":56,"endLine":2076,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6636.info = {"start":72476,"length":36,"line":2079,"column":56,"endLine":2079,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6636_mk(s) {
     checkStack(s.depth);
@@ -6549,7 +6549,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6641.info = {"start":72438,"length":36,"line":2077,"column":56,"endLine":2077,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6641.info = {"start":72570,"length":36,"line":2080,"column":56,"endLine":2080,"endColumn":92,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6641_mk(s) {
     checkStack(s.depth);
@@ -6648,7 +6648,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6866.info = {"start":89276,"length":321,"line":2547,"column":27,"endLine":2554,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6866.info = {"start":89408,"length":321,"line":2550,"column":27,"endLine":2557,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6866_mk(s) {
     checkStack(s.depth);
@@ -7213,7 +7213,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6897.info = {"start":89613,"length":2215,"line":2555,"column":14,"endLine":2611,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6897.info = {"start":89745,"length":2215,"line":2558,"column":14,"endLine":2614,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6897_mk(s) {
     checkStack(s.depth);
@@ -8750,7 +8750,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-spawnEnemy__P6475.info = {"start":66562,"length":378,"line":1909,"column":0,"endLine":1918,"endColumn":1,"fileName":"main.ts","functionName":"spawnEnemy","argumentNames":["x","y","speed","row","col"]}
+spawnEnemy__P6475.info = {"start":66694,"length":378,"line":1912,"column":0,"endLine":1921,"endColumn":1,"fileName":"main.ts","functionName":"spawnEnemy","argumentNames":["x","y","speed","row","col"]}
 
 function spawnEnemy__P6475_mk(s) {
     checkStack(s.depth);
@@ -12031,7 +12031,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-updateEnemies__P6214.info = {"start":60872,"length":903,"line":1731,"column":0,"endLine":1754,"endColumn":1,"fileName":"main.ts","functionName":"updateEnemies","argumentNames":[]}
+updateEnemies__P6214.info = {"start":61004,"length":903,"line":1734,"column":0,"endLine":1757,"endColumn":1,"fileName":"main.ts","functionName":"updateEnemies","argumentNames":[]}
 
 function updateEnemies__P6214_mk(s) {
     checkStack(s.depth);
@@ -12376,7 +12376,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-moveEnemyTowardPlayerRoom__P6213.info = {"start":59638,"length":1233,"line":1687,"column":0,"endLine":1730,"endColumn":1,"fileName":"main.ts","functionName":"moveEnemyTowardPlayerRoom","argumentNames":["enemy"]}
+moveEnemyTowardPlayerRoom__P6213.info = {"start":59770,"length":1233,"line":1690,"column":0,"endLine":1733,"endColumn":1,"fileName":"main.ts","functionName":"moveEnemyTowardPlayerRoom","argumentNames":["enemy"]}
 
 function moveEnemyTowardPlayerRoom__P6213_mk(s) {
     checkStack(s.depth);
@@ -12428,7 +12428,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-roomIndex__P6209.info = {"start":57221,"length":81,"line":1617,"column":0,"endLine":1619,"endColumn":1,"fileName":"main.ts","functionName":"roomIndex","argumentNames":["row","col"]}
+roomIndex__P6209.info = {"start":57353,"length":81,"line":1620,"column":0,"endLine":1622,"endColumn":1,"fileName":"main.ts","functionName":"roomIndex","argumentNames":["row","col"]}
 
 function roomIndex__P6209_mk(s) {
     checkStack(s.depth);
@@ -12834,7 +12834,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-roomIsBossLocked__P6473.info = {"start":66252,"length":111,"line":1896,"column":0,"endLine":1898,"endColumn":1,"fileName":"main.ts","functionName":"roomIsBossLocked","argumentNames":["row","col"]}
+roomIsBossLocked__P6473.info = {"start":66384,"length":111,"line":1899,"column":0,"endLine":1901,"endColumn":1,"fileName":"main.ts","functionName":"roomIsBossLocked","argumentNames":["row","col"]}
 
 function roomIsBossLocked__P6473_mk(s) {
     checkStack(s.depth);
@@ -12907,7 +12907,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-isBossCell__P6472.info = {"start":66096,"length":155,"line":1893,"column":0,"endLine":1895,"endColumn":1,"fileName":"main.ts","functionName":"isBossCell","argumentNames":["row","col"]}
+isBossCell__P6472.info = {"start":66228,"length":155,"line":1896,"column":0,"endLine":1898,"endColumn":1,"fileName":"main.ts","functionName":"isBossCell","argumentNames":["row","col"]}
 
 function isBossCell__P6472_mk(s) {
     checkStack(s.depth);
@@ -34916,7 +34916,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-loadRoom__P6768.info = {"start":78896,"length":2170,"line":2226,"column":0,"endLine":2289,"endColumn":1,"fileName":"main.ts","functionName":"loadRoom","argumentNames":["row","col","grantGrace"]}
+loadRoom__P6768.info = {"start":79028,"length":2170,"line":2229,"column":0,"endLine":2292,"endColumn":1,"fileName":"main.ts","functionName":"loadRoom","argumentNames":["row","col","grantGrace"]}
 
 function loadRoom__P6768_mk(s) {
     checkStack(s.depth);
@@ -35805,7 +35805,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-rebuildEnemyPaths__P6212.info = {"start":57756,"length":1881,"line":1635,"column":0,"endLine":1686,"endColumn":1,"fileName":"main.ts","functionName":"rebuildEnemyPaths","argumentNames":[]}
+rebuildEnemyPaths__P6212.info = {"start":57888,"length":1881,"line":1638,"column":0,"endLine":1689,"endColumn":1,"fileName":"main.ts","functionName":"rebuildEnemyPaths","argumentNames":[]}
 
 function rebuildEnemyPaths__P6212_mk(s) {
     checkStack(s.depth);
@@ -36071,7 +36071,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-spawnRoomEnemies__P6208.info = {"start":56232,"length":988,"line":1582,"column":0,"endLine":1616,"endColumn":1,"fileName":"main.ts","functionName":"spawnRoomEnemies","argumentNames":["row","col"]}
+spawnRoomEnemies__P6208.info = {"start":56364,"length":988,"line":1585,"column":0,"endLine":1619,"endColumn":1,"fileName":"main.ts","functionName":"spawnRoomEnemies","argumentNames":["row","col"]}
 
 function spawnRoomEnemies__P6208_mk(s) {
     checkStack(s.depth);
@@ -36548,7 +36548,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-drawBossBackground__P6476.info = {"start":66941,"length":861,"line":1919,"column":0,"endLine":1944,"endColumn":1,"fileName":"main.ts","functionName":"drawBossBackground","argumentNames":["row","col"]}
+drawBossBackground__P6476.info = {"start":67073,"length":861,"line":1922,"column":0,"endLine":1947,"endColumn":1,"fileName":"main.ts","functionName":"drawBossBackground","argumentNames":["row","col"]}
 
 function drawBossBackground__P6476_mk(s) {
     checkStack(s.depth);
@@ -36742,7 +36742,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-drawDoor__P6769.info = {"start":81067,"length":660,"line":2290,"column":0,"endLine":2306,"endColumn":1,"fileName":"main.ts","functionName":"drawDoor","argumentNames":["bg","side","color"]}
+drawDoor__P6769.info = {"start":81199,"length":660,"line":2293,"column":0,"endLine":2309,"endColumn":1,"fileName":"main.ts","functionName":"drawDoor","argumentNames":["bg","side","color"]}
 
 function drawDoor__P6769_mk(s) {
     checkStack(s.depth);
@@ -38641,7 +38641,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-initRoomSpawned__P6210.info = {"start":57303,"length":320,"line":1620,"column":0,"endLine":1631,"endColumn":1,"fileName":"main.ts","functionName":"initRoomSpawned","argumentNames":[]}
+initRoomSpawned__P6210.info = {"start":57435,"length":320,"line":1623,"column":0,"endLine":1634,"endColumn":1,"fileName":"main.ts","functionName":"initRoomSpawned","argumentNames":[]}
 
 function initRoomSpawned__P6210_mk(s) {
     checkStack(s.depth);
@@ -38698,7 +38698,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-createMinimapImage__P6165.info = {"start":55341,"length":199,"line":1552,"column":0,"endLine":1559,"endColumn":1,"fileName":"main.ts","functionName":"createMinimapImage","argumentNames":[]}
+createMinimapImage__P6165.info = {"start":55473,"length":199,"line":1555,"column":0,"endLine":1562,"endColumn":1,"fileName":"main.ts","functionName":"createMinimapImage","argumentNames":[]}
 
 function createMinimapImage__P6165_mk(s) {
     checkStack(s.depth);
@@ -38949,7 +38949,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-drawDungeonMap__P6163.info = {"start":52534,"length":1135,"line":1483,"column":0,"endLine":1506,"endColumn":1,"fileName":"main.ts","functionName":"drawDungeonMap","argumentNames":["canvas","offsetX","offsetY","cellSize","gap"]}
+drawDungeonMap__P6163.info = {"start":52666,"length":1135,"line":1486,"column":0,"endLine":1509,"endColumn":1,"fileName":"main.ts","functionName":"drawDungeonMap","argumentNames":["canvas","offsetX","offsetY","cellSize","gap"]}
 
 function drawDungeonMap__P6163_mk(s) {
     checkStack(s.depth);
@@ -39714,7 +39714,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-loadProgress__P6815.info = {"start":83443,"length":3548,"line":2371,"column":0,"endLine":2476,"endColumn":1,"fileName":"main.ts","functionName":"loadProgress","argumentNames":[]}
+loadProgress__P6815.info = {"start":83575,"length":3548,"line":2374,"column":0,"endLine":2479,"endColumn":1,"fileName":"main.ts","functionName":"loadProgress","argumentNames":[]}
 
 function loadProgress__P6815_mk(s) {
     checkStack(s.depth);
@@ -47725,7 +47725,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies__P6603.info = {"start":82752,"length":689,"line":2354,"column":0,"endLine":2369,"endColumn":1,"fileName":"main.ts","functionName":"saveEnemies","argumentNames":[]}
+saveEnemies__P6603.info = {"start":82884,"length":689,"line":2357,"column":0,"endLine":2372,"endColumn":1,"fileName":"main.ts","functionName":"saveEnemies","argumentNames":[]}
 
 function saveEnemies__P6603_mk(s) {
     checkStack(s.depth);
@@ -47784,7 +47784,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies_inline__P19315.info = {"start":82860,"length":14,"line":2356,"column":61,"endLine":2356,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
+saveEnemies_inline__P19315.info = {"start":82992,"length":14,"line":2359,"column":61,"endLine":2359,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
 
 function saveEnemies_inline__P19315_mk(s) {
     checkStack(s.depth);
@@ -47825,7 +47825,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies_inline__P19321.info = {"start":82938,"length":14,"line":2357,"column":61,"endLine":2357,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
+saveEnemies_inline__P19321.info = {"start":83070,"length":14,"line":2360,"column":61,"endLine":2360,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
 
 function saveEnemies_inline__P19321_mk(s) {
     checkStack(s.depth);
@@ -49655,7 +49655,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-resetProgress__P6816.info = {"start":86993,"length":974,"line":2478,"column":0,"endLine":2509,"endColumn":1,"fileName":"main.ts","functionName":"resetProgress","argumentNames":[]}
+resetProgress__P6816.info = {"start":87125,"length":974,"line":2481,"column":0,"endLine":2512,"endColumn":1,"fileName":"main.ts","functionName":"resetProgress","argumentNames":[]}
 
 function resetProgress__P6816_mk(s) {
     checkStack(s.depth);
@@ -52868,7 +52868,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-handleFirewallInput__P6399.info = {"start":69529,"length":2454,"line":2010,"column":0,"endLine":2071,"endColumn":1,"fileName":"main.ts","functionName":"handleFirewallInput","argumentNames":["nodeIndex"]}
+handleFirewallInput__P6399.info = {"start":69661,"length":2454,"line":2013,"column":0,"endLine":2074,"endColumn":1,"fileName":"main.ts","functionName":"handleFirewallInput","argumentNames":["nodeIndex"]}
 
 function handleFirewallInput__P6399_mk(s) {
     checkStack(s.depth);
@@ -52952,7 +52952,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-handleFirewallInput_inline__P20927.info = {"start":70199,"length":707,"line":2025,"column":40,"endLine":2040,"endColumn":17,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+handleFirewallInput_inline__P20927.info = {"start":70331,"length":707,"line":2028,"column":40,"endLine":2043,"endColumn":17,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function handleFirewallInput_inline__P20927_mk(s) {
     checkStack(s.depth);
@@ -53005,7 +53005,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-handleFirewallInput_inline__P20960.info = {"start":71077,"length":287,"line":2043,"column":40,"endLine":2050,"endColumn":17,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+handleFirewallInput_inline__P20960.info = {"start":71209,"length":287,"line":2046,"column":40,"endLine":2053,"endColumn":17,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function handleFirewallInput_inline__P20960_mk(s) {
     checkStack(s.depth);
@@ -53051,7 +53051,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-handleFirewallInput_inline__P20974.info = {"start":71433,"length":182,"line":2053,"column":36,"endLine":2058,"endColumn":13,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+handleFirewallInput_inline__P20974.info = {"start":71565,"length":182,"line":2056,"column":36,"endLine":2061,"endColumn":13,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function handleFirewallInput_inline__P20974_mk(s) {
     checkStack(s.depth);
@@ -53095,7 +53095,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-handleFirewallInput_inline__P20992.info = {"start":71831,"length":143,"line":2064,"column":32,"endLine":2069,"endColumn":9,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+handleFirewallInput_inline__P20992.info = {"start":71963,"length":143,"line":2067,"column":32,"endLine":2072,"endColumn":9,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function handleFirewallInput_inline__P20992_mk(s) {
     checkStack(s.depth);
@@ -53448,7 +53448,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-resetFirewallNodes__P6477.info = {"start":67803,"length":176,"line":1945,"column":0,"endLine":1951,"endColumn":1,"fileName":"main.ts","functionName":"resetFirewallNodes","argumentNames":[]}
+resetFirewallNodes__P6477.info = {"start":67935,"length":176,"line":1948,"column":0,"endLine":1954,"endColumn":1,"fileName":"main.ts","functionName":"resetFirewallNodes","argumentNames":[]}
 
 function resetFirewallNodes__P6477_mk(s) {
     checkStack(s.depth);
@@ -53496,7 +53496,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-currentFirewallSequence__P6474.info = {"start":66364,"length":196,"line":1899,"column":0,"endLine":1907,"endColumn":1,"fileName":"main.ts","functionName":"currentFirewallSequence","argumentNames":[]}
+currentFirewallSequence__P6474.info = {"start":66496,"length":196,"line":1902,"column":0,"endLine":1910,"endColumn":1,"fileName":"main.ts","functionName":"currentFirewallSequence","argumentNames":[]}
 
 function currentFirewallSequence__P6474_mk(s) {
     checkStack(s.depth);
@@ -53609,7 +53609,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-getFirewallNodeAt__P6164.info = {"start":54476,"length":299,"line":1527,"column":0,"endLine":1536,"endColumn":1,"fileName":"main.ts","functionName":"getFirewallNodeAt","argumentNames":["x","y"]}
+getFirewallNodeAt__P6164.info = {"start":54608,"length":299,"line":1530,"column":0,"endLine":1539,"endColumn":1,"fileName":"main.ts","functionName":"getFirewallNodeAt","argumentNames":["x","y"]}
 
 function getFirewallNodeAt__P6164_mk(s) {
     checkStack(s.depth);
@@ -55299,7 +55299,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-enemyInRoom__P6211.info = {"start":57624,"length":131,"line":1632,"column":0,"endLine":1634,"endColumn":1,"fileName":"main.ts","functionName":"enemyInRoom","argumentNames":["enemy","row","col"]}
+enemyInRoom__P6211.info = {"start":57756,"length":131,"line":1635,"column":0,"endLine":1637,"endColumn":1,"fileName":"main.ts","functionName":"enemyInRoom","argumentNames":["enemy","row","col"]}
 
 function enemyInRoom__P6211_mk(s) {
     checkStack(s.depth);
@@ -55791,7 +55791,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-restoreGameplayState__P6206.info = {"start":65439,"length":655,"line":1876,"column":0,"endLine":1891,"endColumn":1,"fileName":"main.ts","functionName":"restoreGameplayState","argumentNames":["kind"]}
+restoreGameplayState__P6206.info = {"start":65571,"length":655,"line":1879,"column":0,"endLine":1894,"endColumn":1,"fileName":"main.ts","functionName":"restoreGameplayState","argumentNames":["kind"]}
 
 function restoreGameplayState__P6206_mk(s) {
     checkStack(s.depth);
@@ -56340,7 +56340,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-makeFirewallSequence__P6260.info = {"start":62839,"length":211,"line":1794,"column":0,"endLine":1800,"endColumn":1,"fileName":"main.ts","functionName":"makeFirewallSequence","argumentNames":["length"]}
+makeFirewallSequence__P6260.info = {"start":62971,"length":211,"line":1797,"column":0,"endLine":1803,"endColumn":1,"fileName":"main.ts","functionName":"makeFirewallSequence","argumentNames":["length"]}
 
 function makeFirewallSequence__P6260_mk(s) {
     checkStack(s.depth);
@@ -56486,7 +56486,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-isClose__P6178.info = {"start":61778,"length":190,"line":1757,"column":0,"endLine":1761,"endColumn":1,"fileName":"main.ts","functionName":"isClose","argumentNames":["mySprite","mySprite2","dist"]}
+isClose__P6178.info = {"start":61910,"length":190,"line":1760,"column":0,"endLine":1764,"endColumn":1,"fileName":"main.ts","functionName":"isClose","argumentNames":["mySprite","mySprite2","dist"]}
 
 function isClose__P6178_mk(s) {
     checkStack(s.depth);
@@ -56661,7 +56661,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-fireLaser__P6108.info = {"start":50660,"length":1873,"line":1435,"column":0,"endLine":1482,"endColumn":1,"fileName":"main.ts","functionName":"fireLaser","argumentNames":["dx","dy"]}
+fireLaser__P6108.info = {"start":50660,"length":2005,"line":1435,"column":0,"endLine":1485,"endColumn":1,"fileName":"main.ts","functionName":"fireLaser","argumentNames":["dx","dy"]}
 
 function fireLaser__P6108_mk(s) {
     checkStack(s.depth);
@@ -57859,7 +57859,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-endMinigame__P5757.info = {"start":53670,"length":805,"line":1507,"column":0,"endLine":1526,"endColumn":1,"fileName":"main.ts","functionName":"endMinigame","argumentNames":["won"]}
+endMinigame__P5757.info = {"start":53802,"length":805,"line":1510,"column":0,"endLine":1529,"endColumn":1,"fileName":"main.ts","functionName":"endMinigame","argumentNames":["won"]}
 
 function endMinigame__P5757_mk(s) {
     checkStack(s.depth);
@@ -59815,7 +59815,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveXP__P5617.info = {"start":82563,"length":187,"line":2343,"column":0,"endLine":2352,"endColumn":1,"fileName":"main.ts","functionName":"saveXP","argumentNames":[]}
+saveXP__P5617.info = {"start":82695,"length":187,"line":2346,"column":0,"endLine":2355,"endColumn":1,"fileName":"main.ts","functionName":"saveXP","argumentNames":[]}
 
 function saveXP__P5617_mk(s) {
     checkStack(s.depth);
@@ -59973,7 +59973,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-visualizeMap__P5590.info = {"start":54776,"length":564,"line":1537,"column":0,"endLine":1551,"endColumn":1,"fileName":"main.ts","functionName":"visualizeMap","argumentNames":[]}
+visualizeMap__P5590.info = {"start":54908,"length":564,"line":1540,"column":0,"endLine":1554,"endColumn":1,"fileName":"main.ts","functionName":"visualizeMap","argumentNames":[]}
 
 function visualizeMap__P5590_mk(s) {
     checkStack(s.depth);
@@ -60226,7 +60226,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveSettings__P5584.info = {"start":82301,"length":260,"line":2332,"column":0,"endLine":2341,"endColumn":1,"fileName":"main.ts","functionName":"saveSettings","argumentNames":[]}
+saveSettings__P5584.info = {"start":82433,"length":260,"line":2335,"column":0,"endLine":2344,"endColumn":1,"fileName":"main.ts","functionName":"saveSettings","argumentNames":[]}
 
 function saveSettings__P5584_mk(s) {
     checkStack(s.depth);
