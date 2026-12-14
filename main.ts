@@ -114,6 +114,7 @@ let howToPlayBackground: Image = null
 let tutorialText: fancyText.TextSprite[] = []
 let tutorialGoal: Sprite = null
 let tutorialComplete = false
+let tutorialRoom = 0
 
 function getMainMenuBackground(): Image {
     if (!mainMenuBackground) {
@@ -135,8 +136,9 @@ function openMainMenu() {
 
 function showHowToPlay() {
     openMenu("howto", "HOW TO PLAY", [], 1, 9, 15, 2)
-    scene.setBackgroundImage(getTutorialBackground())
-    // put the player in a small playable tutorial room
+    tutorialRoom = 0
+    tutorialComplete = false
+    // put the player in the tutorial
     cyberPacman.setFlag(SpriteFlag.Invisible, false)
     cyberPacman.setPosition(30, 60)
     facingright = true
@@ -144,24 +146,34 @@ function showHowToPlay() {
     pauseButton.setFlag(SpriteFlag.Invisible, true)
     // tutorial state + goal
     cleanTutorial()
-    tutorialComplete = false
-    showTutorialStep()
-    tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
-    tutorialGoal.setPosition(130, 60)
+    scene.setBackgroundImage(getTutorialBackground(tutorialRoom))
+    updateTutorialText()
+    // key only in the final room
+    if (tutorialRoom == 2) {
+        tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
+        tutorialGoal.setPosition(130, 60)
+    }
     // hint
     menuHint = destroyIfExists(menuHint)
     menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud)
 }
 
-function showTutorialStep() {
+function updateTutorialText() {
     cleanTutorialText()
     if (tutorialComplete) {
         tutorialText.push(makeHudText("KEY GOT!", 80, 26, 10, SpriteKind.Hud))
         tutorialText.push(makeHudText("PRESS ENTER TO START GAME", 80, 42, 15, SpriteKind.Hud))
+        return
+    }
+    if (tutorialRoom == 0) {
+        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 26, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 42, 15, SpriteKind.Hud))
+    } else if (tutorialRoom == 1) {
+        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 26, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("SPACE: FIRE", 80, 42, 15, SpriteKind.Hud))
     } else {
-        tutorialText.push(makeHudText("MOVE WITH ARROWS", 80, 24, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("PRESS SPACE TO FIRE", 80, 38, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("GOAL: GRAB THE RED KEY", 80, 94, 2, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 26, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 42, 2, SpriteKind.Hud))
     }
 }
 
@@ -190,13 +202,18 @@ function makeKeyImage(): Image {
     return k
 }
 
-function getTutorialBackground(): Image {
+function getTutorialBackground(room: number): Image {
     let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
     m.fill(1)
     m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 6)
     m.drawRect(3, 3, SCREEN_WIDTH - 6, SCREEN_HEIGHT - 6, 6)
-    fancyText.draw("START", m, 14, 62, 1, 15, fancyText.bold_sans_7)
-    fancyText.draw("KEY", m, 114, 62, 1, 2, fancyText.bold_sans_7)
+    fancyText.draw("TUTORIAL ROOM " + (room + 1), m, 10, 10, 1, 15, fancyText.bold_sans_7)
+    if (room < 2) {
+        m.drawLine(157, 50, 159, 70, 15)  // door to next room
+    }
+    if (room > 0) {
+        m.drawLine(0, 50, 2, 70, 15)  // door to previous room
+    }
     return m
 }
 
@@ -209,14 +226,45 @@ function updateTutorial() {
         cyberPacman.image.flipX()
         facingright = true
     }
-    // grab the red key to complete the tutorial
+    // room transitions through doors at screen edges
+    if (!tutorialComplete && cyberPacman.x > SCREEN_WIDTH && tutorialRoom < 2) {
+        tutorialRoom += 1
+        cyberPacman.setPosition(5, 60)
+        scene.setBackgroundImage(getTutorialBackground(tutorialRoom))
+        updateTutorialText()
+        if (tutorialGoal) {
+            tutorialGoal.destroy()
+            tutorialGoal = null
+        }
+        if (tutorialRoom == 2) {
+            tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
+            tutorialGoal.setPosition(130, 60)
+        }
+        return
+    }
+    if (!tutorialComplete && cyberPacman.x < 0 && tutorialRoom > 0) {
+        tutorialRoom -= 1
+        cyberPacman.setPosition(SCREEN_WIDTH - 5, 60)
+        scene.setBackgroundImage(getTutorialBackground(tutorialRoom))
+        updateTutorialText()
+        if (tutorialGoal) {
+            tutorialGoal.destroy()
+            tutorialGoal = null
+        }
+        if (tutorialRoom == 2) {
+            tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
+            tutorialGoal.setPosition(130, 60)
+        }
+        return
+    }
+    // grab the red key to complete the tutorial (only in final room)
     if (!tutorialComplete && tutorialGoal && isClose(cyberPacman, tutorialGoal, 10)) {
         tutorialComplete = true
         tutorialGoal.destroy()
         tutorialGoal = null
-        showTutorialStep()
+        updateTutorialText()
     }
-    // keep player inside the tutorial room
+    // keep player inside the current tutorial room
     cyberPacman.x = Math.constrain(cyberPacman.x, 0, SCREEN_WIDTH)
     cyberPacman.y = Math.constrain(cyberPacman.y, 0, SCREEN_HEIGHT)
     // clean up stray practice shots
