@@ -239,7 +239,7 @@ function getTutorialBackground(room: number): Image {
     m.fill(1)
     m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 6)
     m.drawRect(3, 3, SCREEN_WIDTH - 6, SCREEN_HEIGHT - 6, 6)
-    fancyText.draw("TUTORIAL ROOM " + (room + 1), m, 10, 10, 1, 15, fancyText.bold_sans_7)
+    fancyText.draw("TUTORIAL ROOM " + (room + 1), m, 10, 10, 1, 15, fancyText.tiny_4)
     if (room < 2) {
         m.drawLine(157, 50, 159, 70, 15)  // door to next room
     }
@@ -401,8 +401,8 @@ function drawMainMenuBackground(): Image {
         m.fillRect(dx, 34, 2, 2, 4)
     }
     m.drawLine(16, 40, SCREEN_WIDTH - 16, 40, 9)
-    fancyText.draw("ESCAPE THE DUNGEON", m, 22, 22, 0, 9, fancyText.bold_sans_7)
-    fancyText.draw("GOAL: FIREWALL TO BOSS", m, 10, 84, 0, 2, fancyText.bold_sans_7)
+    fancyText.draw("ESCAPE THE DUNGEON", m, 22, 22, 0, 9, fancyText.tiny_4)
+    fancyText.draw("GOAL: FIREWALL TO BOSS", m, 10, 84, 0, 2, fancyText.tiny_4)
     m.drawTransparentImage(makeMenuPac(), 6, 6)
     m.drawTransparentImage(makeMenuGhost(2), 137, 6)
     m.drawTransparentImage(makeMenuGhost(6), 149, 10)
@@ -412,15 +412,15 @@ function drawMainMenuBackground(): Image {
 function drawHowToPlayBackground(): Image {
     let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
     drawMenuGrid(m)
-    fancyText.draw("MOVE: ARROWS", m, 7, 30, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("FIRE: SPACE/A", m, 7, 39, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("BACK: ENTER  SKILLS: K", m, 7, 48, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("GET THE RED KEY IN", m, 7, 60, 0, 2, fancyText.bold_sans_7)
-    fancyText.draw("FIREWALL, THEN BEAT", m, 7, 69, 0, 2, fancyText.bold_sans_7)
-    fancyText.draw("THE BOSS.", m, 7, 78, 0, 2, fancyText.bold_sans_7)
-    fancyText.draw("DRONE & GHOST WERE", m, 7, 88, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("PAC-MAN'S OLD FRIENDS.", m, 7, 97, 0, 15, fancyText.bold_sans_7)
-    fancyText.draw("BIG FIGHT. ALL EXPELLED.", m, 7, 106, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("MOVE: ARROWS", m, 7, 30, 0, 15, fancyText.tiny_4)
+    fancyText.draw("FIRE: SPACE/A", m, 7, 39, 0, 15, fancyText.tiny_4)
+    fancyText.draw("BACK: ENTER  SKILLS: K", m, 7, 48, 0, 15, fancyText.tiny_4)
+    fancyText.draw("GET THE RED KEY IN", m, 7, 60, 0, 2, fancyText.tiny_4)
+    fancyText.draw("FIREWALL, THEN BEAT", m, 7, 69, 0, 2, fancyText.tiny_4)
+    fancyText.draw("THE BOSS.", m, 7, 78, 0, 2, fancyText.tiny_4)
+    fancyText.draw("DRONE & GHOST WERE", m, 7, 88, 0, 15, fancyText.tiny_4)
+    fancyText.draw("PAC-MAN'S OLD FRIENDS.", m, 7, 97, 0, 15, fancyText.tiny_4)
+    fancyText.draw("BIG FIGHT. ALL EXPELLED.", m, 7, 106, 0, 15, fancyText.tiny_4)
     return m
 }
 
@@ -676,7 +676,7 @@ function setVisible(list: Sprite[], visible: boolean) {
         }
     }
 }
-function makeHudText(text: string, x: number, y: number, color: number, kind: number, font: fancyText.BaseFont = fancyText.bold_sans_7, scale: number = 1): fancyText.TextSprite {
+function makeHudText(text: string, x: number, y: number, color: number, kind: number, font: fancyText.BaseFont = fancyText.bold_sans_7, scale: number = 0.5): fancyText.TextSprite {
     let t = fancyText.create(text, 0, color, font)
     t.setKind(kind)
     t.setPosition(x, y)
@@ -766,15 +766,15 @@ let bossDodgeDirX = 0
 let bossDodgeDirY = 0
 function renderSkillTree(background: Image) {
     let canvas = background.clone()
-    fancyText.draw("SP: " + skillpoints, canvas, 4, 4, 0, 15, fancyText.bold_sans_7)
+    fancyText.draw("SP: " + skillpoints, canvas, 4, 4, 0, 15, fancyText.tiny_4)
     if (hoveredSkillIndex != -1) {
         let s = skills[hoveredSkillIndex]
         let boxHeight = 26
         let boxY = SCREEN_HEIGHT - boxHeight
         canvas.fillRect(0, boxY, SCREEN_WIDTH, boxHeight, 15) // Black box
         canvas.drawRect(0, boxY, SCREEN_WIDTH, boxHeight, 1)  // White border
-        fancyText.draw(s.name + " (" + s.cost + " SP)", canvas, 4, boxY + 3, SCREEN_WIDTH - 8, 1, fancyText.bold_sans_7)
-        fancyText.draw(s.desc, canvas, 4, boxY + 14, SCREEN_WIDTH - 8, 5, fancyText.bold_sans_7)
+        fancyText.draw(s.name + " (" + s.cost + " SP)", canvas, 4, boxY + 3, SCREEN_WIDTH - 8, 1, fancyText.tiny_4)
+        fancyText.draw(s.desc, canvas, 4, boxY + 14, SCREEN_WIDTH - 8, 5, fancyText.tiny_4)
     }
 
     for (const skill of skills) {
@@ -1354,6 +1354,8 @@ function clearMinigameSprites() {
 }
 
 function startFirewall() {
+    bg = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+    bg.fill(6)  // visible cyber-orange instead of dark navy/black
     scene.setBackgroundImage(bg)
     setVisible([cyberPacman, console1, popup1], false)
     console1hidden = true
@@ -1489,6 +1491,7 @@ function visualizeMap() {
     mapExitPrompt = fancyText.create("Press (Comma) to Close Map")
     fancyText.setColor(mapExitPrompt, 15)
     fancyText.setFont(mapExitPrompt, fancyText.bold_sans_7)
+    mapExitPrompt.setScale(0.5)
     mapExitPrompt.setPosition(80, 112)
 }
 function createMinimapImage() {
@@ -2163,6 +2166,7 @@ let xptonext = 30
 let leveltext = fancyText.create(`Level ${xplevel}`)
 fancyText.setFont(leveltext, fancyText.bold_sans_7)
 fancyText.setColor(leveltext, 15)
+leveltext.setScale(0.5)
 leveltext.setPosition(120, 102)
 function loadRoom(row: number, col: number, grantGrace: boolean) {
     settings.writeNumberArray("room", [row, col])
@@ -2184,6 +2188,7 @@ function loadRoom(row: number, col: number, grantGrace: boolean) {
         coordsText = fancyText.create(`(${row}, ${col})`)
         fancyText.setColor(coordsText, 15)
         fancyText.setFont(coordsText, fancyText.bold_sans_7)
+        coordsText.setScale(0.5)
         coordsText.setPosition(50, 6)
     }
     if (minimapSprite) {
@@ -2250,6 +2255,7 @@ let minigameReturnX: number
 let minigameReturnY: number
 popup1 = fancyText.create("(A)")
 popup1.setKind(SpriteKind.popuptext)
+popup1.setScale(0.5)
 popup1.setPosition(120, 20)
 fancyText.setColor(popup1, 15)
 popup1.setFlag(SpriteFlag.Invisible, true)
