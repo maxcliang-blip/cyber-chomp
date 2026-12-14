@@ -13610,7 +13610,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "KEY GOT!";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 34;
+    s.tmp_2.arg2 = 30;
     s.tmp_2.arg3 = 10;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;
@@ -13624,7 +13624,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "PRESS ENTER TO START";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 44;
+    s.tmp_2.arg2 = 52;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;
@@ -13645,7 +13645,7 @@ switch (step) {
     s.tmp_3 = makeHudText__P5962_mk(s);
     s.tmp_3.arg0 = "ROOM 1: MOVE";
     s.tmp_3.arg1 = 80;
-    s.tmp_3.arg2 = 34;
+    s.tmp_3.arg2 = 30;
     s.tmp_3.arg3 = 15;
     s.tmp_3.arg4 = globals.Hud___5862;
     s.tmp_3.arg5 = globals.bold_sans_7___5133;
@@ -13659,7 +13659,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "ARROWS: MOVE";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 44;
+    s.tmp_2.arg2 = 52;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;
@@ -13679,7 +13679,7 @@ switch (step) {
     s.tmp_3 = makeHudText__P5962_mk(s);
     s.tmp_3.arg0 = "ROOM 2: FIRE";
     s.tmp_3.arg1 = 80;
-    s.tmp_3.arg2 = 34;
+    s.tmp_3.arg2 = 30;
     s.tmp_3.arg3 = 15;
     s.tmp_3.arg4 = globals.Hud___5862;
     s.tmp_3.arg5 = globals.bold_sans_7___5133;
@@ -13693,7 +13693,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "SPACE: FIRE";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 44;
+    s.tmp_2.arg2 = 52;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;
@@ -13709,7 +13709,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "ROOM 3: GOAL";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 34;
+    s.tmp_2.arg2 = 30;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;
@@ -13723,7 +13723,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5962_mk(s);
     s.tmp_2.arg0 = "GRAB THE RED KEY";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 44;
+    s.tmp_2.arg2 = 52;
     s.tmp_2.arg3 = 2;
     s.tmp_2.arg4 = globals.Hud___5862;
     s.tmp_2.arg5 = globals.bold_sans_7___5133;

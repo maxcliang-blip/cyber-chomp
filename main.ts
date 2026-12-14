@@ -164,19 +164,19 @@ function showHowToPlay() {
 function updateTutorialText() {
     cleanTutorialText()
     if (tutorialComplete) {
-        tutorialText.push(makeHudText("KEY GOT!", 80, 34, 10, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
-        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 44, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("KEY GOT!", 80, 30, 10, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 52, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
         return
     }
     if (tutorialRoom == 0) {
-        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 34, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
-        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 44, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 30, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 52, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
     } else if (tutorialRoom == 1) {
-        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 34, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
-        tutorialText.push(makeHudText("SPACE: FIRE", 80, 44, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 30, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("SPACE: FIRE", 80, 52, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
     } else {
-        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 34, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
-        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 44, 2, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 30, 15, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
+        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 52, 2, SpriteKind.Hud, fancyText.bold_sans_7, 0.5))
     }
 }
 
