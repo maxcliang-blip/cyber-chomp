@@ -156,12 +156,12 @@ function showHowToPlay() {
 function showTutorialStep() {
     cleanTutorialText()
     if (tutorialComplete) {
-        tutorialText.push(makeHudText("KEY GOT!", 80, 40, 10, SpriteKind.Hud))
-        tutorialText.push(makeHudText("PRESS ENTER TO START GAME", 80, 56, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("KEY GOT!", 80, 26, 10, SpriteKind.Hud))
+        tutorialText.push(makeHudText("PRESS ENTER TO START GAME", 80, 42, 15, SpriteKind.Hud))
     } else {
-        tutorialText.push(makeHudText("MOVE WITH ARROWS", 80, 30, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("PRESS SPACE TO FIRE", 80, 46, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("GOAL: GRAB THE RED KEY", 80, 62, 2, SpriteKind.Hud))
+        tutorialText.push(makeHudText("MOVE WITH ARROWS", 80, 24, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("PRESS SPACE TO FIRE", 80, 38, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("GOAL: GRAB THE RED KEY", 80, 94, 2, SpriteKind.Hud))
     }
 }
 
@@ -195,8 +195,8 @@ function getTutorialBackground(): Image {
     m.fill(1)
     m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 6)
     m.drawRect(3, 3, SCREEN_WIDTH - 6, SCREEN_HEIGHT - 6, 6)
-    fancyText.draw("START", m, 18, 55, 1, 15, fancyText.bold_sans_7)
-    fancyText.draw("KEY", m, 118, 55, 1, 2, fancyText.bold_sans_7)
+    fancyText.draw("START", m, 14, 62, 1, 15, fancyText.bold_sans_7)
+    fancyText.draw("KEY", m, 114, 62, 1, 2, fancyText.bold_sans_7)
     return m
 }
 

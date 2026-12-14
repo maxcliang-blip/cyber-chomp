@@ -12898,7 +12898,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5957_mk(s);
     s.tmp_2.arg0 = "KEY GOT!";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 40;
+    s.tmp_2.arg2 = 26;
     s.tmp_2.arg3 = 10;
     s.tmp_2.arg4 = globals.Hud___5857;
     s.callLocIdx = 2254; s.pc = 4; return s.tmp_2;
@@ -12910,7 +12910,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5957_mk(s);
     s.tmp_2.arg0 = "PRESS ENTER TO START GAME";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 56;
+    s.tmp_2.arg2 = 42;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5857;
     s.callLocIdx = 2255; s.pc = 5; return s.tmp_2;
@@ -12924,7 +12924,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5957_mk(s);
     s.tmp_2.arg0 = "MOVE WITH ARROWS";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 30;
+    s.tmp_2.arg2 = 24;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5857;
     s.callLocIdx = 2256; s.pc = 6; return s.tmp_2;
@@ -12936,7 +12936,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5957_mk(s);
     s.tmp_2.arg0 = "PRESS SPACE TO FIRE";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 46;
+    s.tmp_2.arg2 = 38;
     s.tmp_2.arg3 = 15;
     s.tmp_2.arg4 = globals.Hud___5857;
     s.callLocIdx = 2257; s.pc = 7; return s.tmp_2;
@@ -12948,7 +12948,7 @@ switch (step) {
     s.tmp_2 = makeHudText__P5957_mk(s);
     s.tmp_2.arg0 = "GOAL: GRAB THE RED KEY";
     s.tmp_2.arg1 = 80;
-    s.tmp_2.arg2 = 62;
+    s.tmp_2.arg2 = 94;
     s.tmp_2.arg3 = 2;
     s.tmp_2.arg4 = globals.Hud___5857;
     s.callLocIdx = 2258; s.pc = 8; return s.tmp_2;
@@ -57135,8 +57135,8 @@ switch (step) {
     s.tmp_0 = fancyText_draw__P5118_mk(s);
     s.tmp_0.arg0 = "START";
     s.tmp_0.arg1 = s.m___21866;
-    s.tmp_0.arg2 = 18;
-    s.tmp_0.arg3 = 55;
+    s.tmp_0.arg2 = 14;
+    s.tmp_0.arg3 = 62;
     s.tmp_0.arg4 = 1;
     s.tmp_0.arg5 = 15;
     s.tmp_0.arg6 = globals.bold_sans_7___5133;
@@ -57146,8 +57146,8 @@ switch (step) {
     s.tmp_0 = fancyText_draw__P5118_mk(s);
     s.tmp_0.arg0 = "KEY";
     s.tmp_0.arg1 = s.m___21866;
-    s.tmp_0.arg2 = 118;
-    s.tmp_0.arg3 = 55;
+    s.tmp_0.arg2 = 114;
+    s.tmp_0.arg3 = 62;
     s.tmp_0.arg4 = 1;
     s.tmp_0.arg5 = 2;
     s.tmp_0.arg6 = globals.bold_sans_7___5133;
