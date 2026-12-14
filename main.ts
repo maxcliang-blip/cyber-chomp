@@ -210,7 +210,7 @@ function updateTutorial() {
         facingright = true
     }
     // grab the red key to complete the tutorial
-    if (!tutorialComplete && tutorialGoal && cyberPacman.overlap(tutorialGoal)) {
+    if (!tutorialComplete && tutorialGoal && isClose(cyberPacman, tutorialGoal, 10)) {
         tutorialComplete = true
         tutorialGoal.destroy()
         tutorialGoal = null
