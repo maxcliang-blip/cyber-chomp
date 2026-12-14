@@ -1398,14 +1398,30 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         if (tutorialComplete) {
             leaveTutorialToGame()
         } else {
-            fireLaser()
+            let ldx = facingright ? 200 : -200
+            let ldy = 0
+            if (cyberPacman && Math.abs(cyberPacman.vy) > Math.abs(cyberPacman.vx)) {
+                ldx = 0
+                ldy = cyberPacman.vy > 0 ? 200 : -200
+            } else if (cyberPacman && Math.abs(cyberPacman.vx) > 0) {
+                ldx = cyberPacman.vx > 0 ? 200 : -200
+            }
+            fireLaser(ldx, ldy)
         }
         return
     }
     if (isGameplayPaused()) {
         return
     }
-    fireLaser()
+    let ldx = facingright ? 200 : -200
+    let ldy = 0
+    if (cyberPacman && Math.abs(cyberPacman.vy) > Math.abs(cyberPacman.vx)) {
+        ldx = 0
+        ldy = cyberPacman.vy > 0 ? 200 : -200
+    } else if (cyberPacman && Math.abs(cyberPacman.vx) > 0) {
+        ldx = cyberPacman.vx > 0 ? 200 : -200
+    }
+    fireLaser(ldx, ldy)
 })
 controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
     if (gameplayState == "main" || gameplayState == "howto") {
