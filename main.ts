@@ -760,8 +760,8 @@ let bossHpText: fancyText.TextSprite = null
 let bossActive = false
 let bossDefeated = false
 let bossHP = 0
-let BOSS_MAX_HP = 12
-let DRONE_BOSS_MAX_HP = 20
+let BOSS_MAX_HP = 8
+let DRONE_BOSS_MAX_HP = 12
 let bossPhase = 0
 let bossMaxHP = 12
 let bossNextShotAt = 0
@@ -1164,11 +1164,11 @@ function updateBoss() {
         return
     }
     let missing = bossMaxHP - bossHP
-    let bossSpeed = bossPhase == 2 ? 75 + missing * 4 : 60 + missing * 6
+    let bossSpeed = bossPhase == 2 ? 55 + missing * 2 : 45 + missing * 3
 
     // periodically decide to dodge away from the player
     if (game.runtime() >= bossNextDodgeAt && game.runtime() >= bossDodgeUntil) {
-        let dodgeChance = bossPhase == 2 ? 35 : 25
+        let dodgeChance = bossPhase == 2 ? 20 : 15
         if (Math.randomRange(0, 100) < dodgeChance) {
             bossDodgeUntil = game.runtime() + 1000
             let dx = boss.x - cyberPacman.x
@@ -1211,10 +1211,10 @@ function updateBoss() {
                 minionCount += 1
             }
         }
-        if (minionCount < 3) {
+        if (minionCount < 2) {
             spawnBossMinions(1)
         }
-        bossNextMinionAt = game.runtime() + 8000
+        bossNextMinionAt = game.runtime() + 12000
     }
     if (game.runtime() >= bossNextShotAt) {
         let shotDX = cyberPacman.x - boss.x
@@ -1225,11 +1225,11 @@ function updateBoss() {
             let dy = shotDY / shotDist
             if (bossPhase == 2) {
                 fireBossSpread(dx, dy, 3, 0.20, 105)
-                bossNextShotAt = game.runtime() + Math.max(450, 950 - missing * 45)
+                bossNextShotAt = game.runtime() + Math.max(650, 1100 - missing * 40)
             } else {
                 let shots = missing >= 8 ? 3 : (missing >= 4 ? 2 : 1)
                 fireBossSpread(dx, dy, shots, 0.16, 95)
-                bossNextShotAt = game.runtime() + Math.max(500, 1200 - missing * 65)
+                bossNextShotAt = game.runtime() + Math.max(700, 1400 - missing * 50)
             }
         }
     }
