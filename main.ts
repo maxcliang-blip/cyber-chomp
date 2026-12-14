@@ -2261,7 +2261,7 @@ function loadRoom(row: number, col: number, grantGrace: boolean) {
         fancyText.setColor(coordsText, 15)
         fancyText.setFont(coordsText, fancyText.bold_sans_7)
         coordsText.setScale(0.5)
-        coordsText.setPosition(50, 6)
+        coordsText.setPosition(10, 112)
     }
     if (minimapSprite) {
         minimapSprite.setImage(createMinimapImage())

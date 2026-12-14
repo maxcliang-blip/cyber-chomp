@@ -1,5 +1,5 @@
 // meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.27/---simulator","cdnUrl":"https://cdn.makecode.com","version":"0.0.0","target":"arcade","targetVersion":"4.1.27"}
-// total=3295171 new=81.67% cached=0.00% other=18.33%
+// total=3295173 new=81.67% cached=0.00% other=18.33%
 (function (ectx) {
 'use strict';
 const runtime = ectx.runtime;
@@ -6648,7 +6648,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6866.info = {"start":89825,"length":321,"line":2563,"column":27,"endLine":2570,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6866.info = {"start":89827,"length":321,"line":2563,"column":27,"endLine":2570,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6866_mk(s) {
     checkStack(s.depth);
@@ -7213,7 +7213,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-inline__P6897.info = {"start":90162,"length":2215,"line":2571,"column":14,"endLine":2627,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
+inline__P6897.info = {"start":90164,"length":2215,"line":2571,"column":14,"endLine":2627,"endColumn":1,"fileName":"main.ts","functionName":"inline","argumentNames":[]}
 
 function inline__P6897_mk(s) {
     checkStack(s.depth);
@@ -34634,8 +34634,8 @@ switch (step) {
     r0 = s.retval;
     s.tmp_0 = Sprite_setPosition__P1239_mk(s);
     s.tmp_0.arg0 = globals.coordsText___6734;
-    s.tmp_0.arg1 = 50;
-    s.tmp_0.arg2 = 6;
+    s.tmp_0.arg1 = 10;
+    s.tmp_0.arg2 = 112;
     s.callLocIdx = 2937; s.pc = 44; return s.tmp_0;
   case 44:
     r0 = s.retval;
@@ -34944,7 +34944,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-loadRoom__P6768.info = {"start":79445,"length":2170,"line":2242,"column":0,"endLine":2305,"endColumn":1,"fileName":"main.ts","functionName":"loadRoom","argumentNames":["row","col","grantGrace"]}
+loadRoom__P6768.info = {"start":79445,"length":2172,"line":2242,"column":0,"endLine":2305,"endColumn":1,"fileName":"main.ts","functionName":"loadRoom","argumentNames":["row","col","grantGrace"]}
 
 function loadRoom__P6768_mk(s) {
     checkStack(s.depth);
@@ -36770,7 +36770,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-drawDoor__P6769.info = {"start":81616,"length":660,"line":2306,"column":0,"endLine":2322,"endColumn":1,"fileName":"main.ts","functionName":"drawDoor","argumentNames":["bg","side","color"]}
+drawDoor__P6769.info = {"start":81618,"length":660,"line":2306,"column":0,"endLine":2322,"endColumn":1,"fileName":"main.ts","functionName":"drawDoor","argumentNames":["bg","side","color"]}
 
 function drawDoor__P6769_mk(s) {
     checkStack(s.depth);
@@ -39742,7 +39742,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-loadProgress__P6815.info = {"start":83992,"length":3548,"line":2387,"column":0,"endLine":2492,"endColumn":1,"fileName":"main.ts","functionName":"loadProgress","argumentNames":[]}
+loadProgress__P6815.info = {"start":83994,"length":3548,"line":2387,"column":0,"endLine":2492,"endColumn":1,"fileName":"main.ts","functionName":"loadProgress","argumentNames":[]}
 
 function loadProgress__P6815_mk(s) {
     checkStack(s.depth);
@@ -47753,7 +47753,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies__P6603.info = {"start":83301,"length":689,"line":2370,"column":0,"endLine":2385,"endColumn":1,"fileName":"main.ts","functionName":"saveEnemies","argumentNames":[]}
+saveEnemies__P6603.info = {"start":83303,"length":689,"line":2370,"column":0,"endLine":2385,"endColumn":1,"fileName":"main.ts","functionName":"saveEnemies","argumentNames":[]}
 
 function saveEnemies__P6603_mk(s) {
     checkStack(s.depth);
@@ -47812,7 +47812,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies_inline__P19321.info = {"start":83409,"length":14,"line":2372,"column":61,"endLine":2372,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
+saveEnemies_inline__P19321.info = {"start":83411,"length":14,"line":2372,"column":61,"endLine":2372,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
 
 function saveEnemies_inline__P19321_mk(s) {
     checkStack(s.depth);
@@ -47853,7 +47853,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveEnemies_inline__P19327.info = {"start":83487,"length":14,"line":2373,"column":61,"endLine":2373,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
+saveEnemies_inline__P19327.info = {"start":83489,"length":14,"line":2373,"column":61,"endLine":2373,"endColumn":75,"fileName":"main.ts","functionName":"inline","argumentNames":["v"]}
 
 function saveEnemies_inline__P19327_mk(s) {
     checkStack(s.depth);
@@ -49683,7 +49683,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-resetProgress__P6816.info = {"start":87542,"length":974,"line":2494,"column":0,"endLine":2525,"endColumn":1,"fileName":"main.ts","functionName":"resetProgress","argumentNames":[]}
+resetProgress__P6816.info = {"start":87544,"length":974,"line":2494,"column":0,"endLine":2525,"endColumn":1,"fileName":"main.ts","functionName":"resetProgress","argumentNames":[]}
 
 function resetProgress__P6816_mk(s) {
     checkStack(s.depth);
@@ -59862,7 +59862,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveXP__P5617.info = {"start":83112,"length":187,"line":2359,"column":0,"endLine":2368,"endColumn":1,"fileName":"main.ts","functionName":"saveXP","argumentNames":[]}
+saveXP__P5617.info = {"start":83114,"length":187,"line":2359,"column":0,"endLine":2368,"endColumn":1,"fileName":"main.ts","functionName":"saveXP","argumentNames":[]}
 
 function saveXP__P5617_mk(s) {
     checkStack(s.depth);
@@ -60273,7 +60273,7 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-saveSettings__P5584.info = {"start":82850,"length":260,"line":2348,"column":0,"endLine":2357,"endColumn":1,"fileName":"main.ts","functionName":"saveSettings","argumentNames":[]}
+saveSettings__P5584.info = {"start":82852,"length":260,"line":2348,"column":0,"endLine":2357,"endColumn":1,"fileName":"main.ts","functionName":"saveSettings","argumentNames":[]}
 
 function saveSettings__P5584_mk(s) {
     checkStack(s.depth);
