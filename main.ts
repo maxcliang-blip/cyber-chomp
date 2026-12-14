@@ -21,6 +21,7 @@ let menuSelection = 0
 let menuSprites: fancyText.TextSprite[] = []
 let menuTitle: fancyText.TextSprite = null
 let menuHint: fancyText.TextSprite = null
+let menuHint2: fancyText.TextSprite = null
 let activeMenuItems: MenuItem[] = []
 let activeMenuColor = 15
 let activeMenuSelectedColor = 2
@@ -70,6 +71,7 @@ function openMenu(state: GameplayState, title: string, items: MenuItem[], bgColo
 
     menuTitle = destroyIfExists(menuTitle)
     menuHint = destroyIfExists(menuHint)
+    menuHint2 = destroyIfExists(menuHint2)
     menuTitle = makeHudText(title, 80, isMain ? 14 : 18, titleColor, SpriteKind.Hud)
     menuHint = makeHudText(isMain ? "Up/Down: move  Enter/A: select" : "Up/Down: move\nEnter: select Comma: close", 80, isMain ? 104 : 100, textColor, SpriteKind.Hud)
 
@@ -94,6 +96,7 @@ function renderMenuOptions() {
 function closeMenu() {
     menuTitle = destroyIfExists(menuTitle)
     menuHint = destroyIfExists(menuHint)
+    menuHint2 = destroyIfExists(menuHint2)
     cleanUIElements(menuSprites)
     restoreGameplayState("debug")
 }
@@ -156,9 +159,11 @@ function showHowToPlay() {
     }
     // enemies in each tutorial room
     spawnTutorialEnemies()
-    // hint
+    // hint (2 rows)
     menuHint = destroyIfExists(menuHint)
-    menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5)
+    menuHint2 = destroyIfExists(menuHint2)
+    menuHint = makeHudText("Arrows: move  Space: fire", 80, 106, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5)
+    menuHint2 = makeHudText("Enter: start/back  Comma: back", 80, 116, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5)
 }
 
 function updateTutorialText() {
@@ -212,6 +217,8 @@ function cleanTutorial() {
     cleanTutorialText()
     cleanTutorialEnemies()
     tutorialGoal = destroyIfExists(tutorialGoal)
+    menuHint = destroyIfExists(menuHint)
+    menuHint2 = destroyIfExists(menuHint2)
     tutorialComplete = false
     sprites.destroyAllSpritesOfKind(SpriteKind.Projectile)
 }
@@ -322,6 +329,7 @@ function leaveTutorialToGame() {
 function startFromMainMenu() {
     menuTitle = destroyIfExists(menuTitle)
     menuHint = destroyIfExists(menuHint)
+    menuHint2 = destroyIfExists(menuHint2)
     cleanUIElements(menuSprites)
     gameplayState = bossActive ? "boss" : "playing"
     setVisible([pauseButton, cyberPacman, statusbar, leveltext, bossHpText], true)
@@ -1482,6 +1490,7 @@ function getFirewallNodeAt(x: number, y: number) {
 function visualizeMap() {
     menuTitle = destroyIfExists(menuTitle)
     menuHint = destroyIfExists(menuHint)
+    menuHint2 = destroyIfExists(menuHint2)
     cleanUIElements(menuSprites)
     cv = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
     cv.fill(11)
