@@ -1,3 +1,4 @@
+// meta={"simUrl":"https://trg-arcade.userpxt.io/v4.1.27/---simulator","cdnUrl":"https://cdn.makecode.com","version":"0.0.0","target":"arcade","targetVersion":"4.1.27"}
 // total=3255275 new=81.60% cached=0.00% other=18.40%
 (function (ectx) {
 'use strict';
