@@ -158,25 +158,25 @@ function showHowToPlay() {
     spawnTutorialEnemies()
     // hint
     menuHint = destroyIfExists(menuHint)
-    menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud)
+    menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5)
 }
 
 function updateTutorialText() {
     cleanTutorialText()
     if (tutorialComplete) {
-        tutorialText.push(makeHudText("KEY GOT!", 80, 20, 10, SpriteKind.Hud, fancyText.tiny_4))
-        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("KEY GOT!", 80, 20, 10, SpriteKind.Hud, fancyText.tiny_4, 0.5))
+        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
         return
     }
     if (tutorialRoom == 0) {
-        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
-        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
+        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
     } else if (tutorialRoom == 1) {
-        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
-        tutorialText.push(makeHudText("SPACE: FIRE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
+        tutorialText.push(makeHudText("SPACE: FIRE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
     } else {
-        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
-        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 28, 2, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4, 0.5))
+        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 28, 2, SpriteKind.Hud, fancyText.tiny_4, 0.5))
     }
 }
 
@@ -676,10 +676,11 @@ function setVisible(list: Sprite[], visible: boolean) {
         }
     }
 }
-function makeHudText(text: string, x: number, y: number, color: number, kind: number, font: fancyText.BaseFont = fancyText.bold_sans_7): fancyText.TextSprite {
+function makeHudText(text: string, x: number, y: number, color: number, kind: number, font: fancyText.BaseFont = fancyText.bold_sans_7, scale: number = 1): fancyText.TextSprite {
     let t = fancyText.create(text, 0, color, font)
     t.setKind(kind)
     t.setPosition(x, y)
+    t.setScale(scale)
     return t
 }
 function firewallNodeImage(color: number): Image {
