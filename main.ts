@@ -42,6 +42,7 @@ let secretMenuItems: MenuItem[] = [
 
 function openMenu(state: GameplayState, title: string, items: MenuItem[], bgColor: number, titleColor: number, textColor: number, selColor: number) {
     gameplayState = state
+    cleanTutorial()
     coordsText = destroyIfExists(coordsText)
     if (popup1 && fancyText.getText(popup1) == "(A)") {
         popup1.setFlag(SpriteFlag.Invisible, true)
@@ -109,6 +110,11 @@ let mainMenuItems: MenuItem[] = [
 let mainMenuBackground: Image = null
 let howToPlayBackground: Image = null
 
+// Playable "How to Play" tutorial state
+let tutorialText: fancyText.TextSprite[] = []
+let tutorialGoal: Sprite = null
+let tutorialComplete = false
+
 function getMainMenuBackground(): Image {
     if (!mainMenuBackground) {
         mainMenuBackground = drawMainMenuBackground()
@@ -129,9 +135,101 @@ function openMainMenu() {
 
 function showHowToPlay() {
     openMenu("howto", "HOW TO PLAY", [], 1, 9, 15, 2)
-    scene.setBackgroundImage(getHowToPlayBackground())
+    scene.setBackgroundImage(getTutorialBackground())
+    // put the player in a small playable tutorial room
+    cyberPacman.setFlag(SpriteFlag.Invisible, false)
+    cyberPacman.setPosition(30, 60)
+    facingright = true
+    controller.moveSprite(cyberPacman, currentPlayerSpeed(), currentPlayerSpeed())
     pauseButton.setFlag(SpriteFlag.Invisible, true)
+    // tutorial state + goal
+    cleanTutorial()
+    tutorialComplete = false
+    showTutorialStep()
+    tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
+    tutorialGoal.setPosition(130, 60)
+    // hint
     menuHint = destroyIfExists(menuHint)
+    menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud)
+}
+
+function showTutorialStep() {
+    cleanTutorialText()
+    if (tutorialComplete) {
+        tutorialText.push(makeHudText("KEY GOT!", 80, 40, 10, SpriteKind.Hud))
+        tutorialText.push(makeHudText("PRESS ENTER TO START GAME", 80, 56, 15, SpriteKind.Hud))
+    } else {
+        tutorialText.push(makeHudText("MOVE WITH ARROWS", 80, 30, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("PRESS SPACE TO FIRE", 80, 46, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("GOAL: GRAB THE RED KEY", 80, 62, 2, SpriteKind.Hud))
+    }
+}
+
+function cleanTutorial() {
+    cleanTutorialText()
+    tutorialGoal = destroyIfExists(tutorialGoal)
+    tutorialComplete = false
+    sprites.destroyAllSpritesOfKind(SpriteKind.Projectile)
+}
+
+function cleanTutorialText() {
+    while (tutorialText.length) {
+        let t = tutorialText.pop()
+        if (t) {
+            sprites.destroy(t)
+        }
+    }
+}
+
+function makeKeyImage(): Image {
+    let k = image.create(8, 8)
+    k.fillRect(2, 0, 4, 2, 2)
+    k.fillRect(0, 2, 6, 2, 2)
+    k.fillRect(6, 4, 2, 4, 5)
+    k.fillRect(6, 7, 2, 1, 2)
+    return k
+}
+
+function getTutorialBackground(): Image {
+    let m = image.create(SCREEN_WIDTH, SCREEN_HEIGHT)
+    m.fill(1)
+    m.drawRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, 6)
+    m.drawRect(3, 3, SCREEN_WIDTH - 6, SCREEN_HEIGHT - 6, 6)
+    fancyText.draw("START", m, 18, 55, 1, 15, fancyText.bold_sans_7)
+    fancyText.draw("KEY", m, 118, 55, 1, 2, fancyText.bold_sans_7)
+    return m
+}
+
+function updateTutorial() {
+    // face the way the player is moving
+    if (facingright && cyberPacman.vx < 0) {
+        cyberPacman.image.flipX()
+        facingright = false
+    } else if (!facingright && cyberPacman.vx > 0) {
+        cyberPacman.image.flipX()
+        facingright = true
+    }
+    // grab the red key to complete the tutorial
+    if (!tutorialComplete && tutorialGoal && cyberPacman.overlap(tutorialGoal)) {
+        tutorialComplete = true
+        tutorialGoal.destroy()
+        tutorialGoal = null
+        showTutorialStep()
+    }
+    // keep player inside the tutorial room
+    cyberPacman.x = Math.constrain(cyberPacman.x, 0, SCREEN_WIDTH)
+    cyberPacman.y = Math.constrain(cyberPacman.y, 0, SCREEN_HEIGHT)
+    // clean up stray practice shots
+    for (let p of sprites.allOfKind(SpriteKind.Projectile)) {
+        if (p.x < -20 || p.x > SCREEN_WIDTH + 20 || p.y < -20 || p.y > SCREEN_HEIGHT + 20) {
+            p.destroy()
+        }
+    }
+}
+
+function leaveTutorialToGame() {
+    cleanTutorial()
+    startFromMainMenu()
 }
 
 function startFromMainMenu() {
@@ -287,6 +385,14 @@ function menuConfirm() {
 
 browserEvents.Enter.onEvent(browserEvents.KeyEvent.Pressed, function () {
     if (gameplayState == "debug" || gameplayState == "secret" || gameplayState == "main" || gameplayState == "howto") {
+        if (gameplayState == "howto") {
+            if (tutorialComplete) {
+                leaveTutorialToGame()
+            } else {
+                openMainMenu()
+            }
+            return
+        }
         menuConfirm()
     }
 })
@@ -1186,8 +1292,16 @@ function startFirewall() {
     playFirewallSequence(true)
 }
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
-    if (gameplayState == "main" || gameplayState == "howto") {
+    if (gameplayState == "main") {
         menuConfirm()
+        return
+    }
+    if (gameplayState == "howto") {
+        if (tutorialComplete) {
+            leaveTutorialToGame()
+        } else {
+            fireLaser()
+        }
         return
     }
     if (isGameplayPaused()) {
@@ -2269,6 +2383,10 @@ game.onUpdateInterval(500, function () {
 })
 game.onUpdate(function () {
     info.setLife(ghostStepCharges+1)
+    if (gameplayState == "howto") {
+        updateTutorial()
+        return
+    }
     if (isGameplayPaused()) {
         return
     }
