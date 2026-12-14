@@ -1752,12 +1752,16 @@ function updateEnemies() {
         // Boss minions chase the player across every room of the boss arena.
         if (enemy.data.isBossMinion && bossActive && isBossCell(enemy.data.roomRow, enemy.data.roomCol)) {
             enemy.setFlag(SpriteFlag.Invisible, false)
-            enemy.follow(cyberPacman, enemy.data.speed || 50)
+            if (!isClose(enemy, cyberPacman, 10)) {
+                enemy.follow(cyberPacman, enemy.data.speed || 50)
+            }
             continue
         }
         if (enemyInRoom(enemy, currentRoomRow, currentRoomCol)) {
             enemy.setFlag(SpriteFlag.Invisible, false)
-            enemy.follow(cyberPacman, enemy.data.speed || 40)
+            if (!isClose(enemy, cyberPacman, 10)) {
+                enemy.follow(cyberPacman, enemy.data.speed || 40)
+            }
         } else {
             enemy.setFlag(SpriteFlag.Invisible, true)
             enemy.unfollow()
