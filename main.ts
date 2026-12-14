@@ -115,6 +115,7 @@ let tutorialText: fancyText.TextSprite[] = []
 let tutorialGoal: Sprite = null
 let tutorialComplete = false
 let tutorialRoom = 0
+let tutorialEnemies: Sprite[] = []
 
 function getMainMenuBackground(): Image {
     if (!mainMenuBackground) {
@@ -153,6 +154,8 @@ function showHowToPlay() {
         tutorialGoal = sprites.create(makeKeyImage(), SpriteKind.Hud)
         tutorialGoal.setPosition(130, 60)
     }
+    // enemies in each tutorial room
+    spawnTutorialEnemies()
     // hint
     menuHint = destroyIfExists(menuHint)
     menuHint = makeHudText("Arrows: move  Space: fire  Enter: start/back  Comma: back", 80, 110, 15, SpriteKind.Hud)
@@ -161,24 +164,54 @@ function showHowToPlay() {
 function updateTutorialText() {
     cleanTutorialText()
     if (tutorialComplete) {
-        tutorialText.push(makeHudText("KEY GOT!", 80, 26, 10, SpriteKind.Hud))
-        tutorialText.push(makeHudText("PRESS ENTER TO START GAME", 80, 42, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("KEY GOT!", 80, 20, 10, SpriteKind.Hud))
+        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 32, 15, SpriteKind.Hud))
         return
     }
     if (tutorialRoom == 0) {
-        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 26, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 42, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 20, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 32, 15, SpriteKind.Hud))
     } else if (tutorialRoom == 1) {
-        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 26, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("SPACE: FIRE", 80, 42, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 20, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("SPACE: FIRE", 80, 32, 15, SpriteKind.Hud))
     } else {
-        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 26, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 42, 2, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 20, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 32, 2, SpriteKind.Hud))
+    }
+}
+
+function spawnTutorialEnemies() {
+    cleanTutorialEnemies()
+    if (tutorialRoom == 0) {
+        let e = spawnEnemy(120, 60, 30, 0, 0)
+        tutorialEnemies.push(e)
+    } else if (tutorialRoom == 1) {
+        let e1 = spawnEnemy(100, 40, 35, 0, 1)
+        let e2 = spawnEnemy(100, 80, 35, 0, 1)
+        tutorialEnemies.push(e1)
+        tutorialEnemies.push(e2)
+    } else {
+        let e1 = spawnEnemy(90, 45, 35, 0, 2)
+        let e2 = spawnEnemy(90, 75, 35, 0, 2)
+        let e3 = spawnEnemy(140, 60, 55, 0, 2)
+        tutorialEnemies.push(e1)
+        tutorialEnemies.push(e2)
+        tutorialEnemies.push(e3)
+    }
+}
+
+function cleanTutorialEnemies() {
+    while (tutorialEnemies.length) {
+        let e = tutorialEnemies.pop()
+        if (e) {
+            e.destroy()
+        }
     }
 }
 
 function cleanTutorial() {
     cleanTutorialText()
+    cleanTutorialEnemies()
     tutorialGoal = destroyIfExists(tutorialGoal)
     tutorialComplete = false
     sprites.destroyAllSpritesOfKind(SpriteKind.Projectile)
@@ -232,6 +265,7 @@ function updateTutorial() {
         cyberPacman.setPosition(5, 60)
         scene.setBackgroundImage(getTutorialBackground(tutorialRoom))
         updateTutorialText()
+        spawnTutorialEnemies()
         if (tutorialGoal) {
             tutorialGoal.destroy()
             tutorialGoal = null
@@ -247,6 +281,7 @@ function updateTutorial() {
         cyberPacman.setPosition(SCREEN_WIDTH - 5, 60)
         scene.setBackgroundImage(getTutorialBackground(tutorialRoom))
         updateTutorialText()
+        spawnTutorialEnemies()
         if (tutorialGoal) {
             tutorialGoal.destroy()
             tutorialGoal = null
@@ -263,6 +298,12 @@ function updateTutorial() {
         tutorialGoal.destroy()
         tutorialGoal = null
         updateTutorialText()
+    }
+    // tutorial enemies chase the player
+    for (let e of tutorialEnemies) {
+        if (e) {
+            e.follow(cyberPacman, e.data.speed || 40)
+        }
     }
     // keep player inside the current tutorial room
     cyberPacman.x = Math.constrain(cyberPacman.x, 0, SCREEN_WIDTH)
@@ -1908,7 +1949,7 @@ function handleFirewallInput(nodeIndex: number) {
                 control.runInBackground(function () {
                     pause(900)
                     if (minigameActive == "firewall") {
-                        hasRedKey = true
+                        // spawn the red key for the player to collect instead of just granting it
                         consoleRemoved = true
                         console1hidden = true
                         saveSettings()
@@ -1916,6 +1957,8 @@ function handleFirewallInput(nodeIndex: number) {
                             sprites.destroy(console1)
                             console1 = null
                         }
+                        redKey = sprites.create(makeKeyImage(), SpriteKind.Hud)
+                        redKey.setPosition(80, 60)
                         endMinigame(true)
                     }
                 })
@@ -2075,6 +2118,7 @@ let sequencenode: Sprite = null
 let nodelist: Sprite[][] = []
 let acceptingFirewallInput = false
 let hasRedKey = false
+let redKey: Sprite = null
 let showCoordinates = false
 let currentRoomRow = 0
 let currentRoomCol = 0
@@ -2434,6 +2478,14 @@ game.onUpdate(function () {
     if (gameplayState == "howto") {
         updateTutorial()
         return
+    }
+    // collect the red key dropped by the firewall
+    if (redKey && !hasRedKey && isClose(cyberPacman, redKey, 10)) {
+        hasRedKey = true
+        redKey.destroy()
+        redKey = null
+        saveSettings()
+        game.splash("RED KEY GOT")
     }
     if (isGameplayPaused()) {
         return
