@@ -1407,8 +1407,17 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     }
     fireLaser()
 })
+controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (gameplayState == "main" || gameplayState == "howto") {
+        return
+    }
+    if (isGameplayPaused()) {
+        return
+    }
+    fireLaser(0, -200)
+})
 let timesincelaser = -200
-function fireLaser() {
+function fireLaser(dx: number = facingright ? 200 : -200, dy: number = 0) {
     if (game.runtime() - timesincelaser < currentLaserCooldown()) {
         return
     }
@@ -1429,7 +1438,7 @@ function fireLaser() {
         . . . . . . . . . . . . . . . .
         . . . . . . . . . . . . . . . .
         . . . . . . . . . . . . . . . .
-        `, cyberPacman, facingright ? 200 : -200, 0)
+        `, cyberPacman, dx, dy)
     projectile.data.pierceLeft = laserPierceCount
     timesincelaser = game.runtime()
 }
