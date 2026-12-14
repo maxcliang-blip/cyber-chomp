@@ -145,7 +145,11 @@ function showHowToPlay() {
     // put the player in the tutorial
     cyberPacman.setFlag(SpriteFlag.Invisible, false)
     cyberPacman.setPosition(30, 60)
-    facingright = true
+    // ensure Pac-Man faces right when entering the tutorial
+    if (!facingright) {
+        cyberPacman.image.flipX()
+        facingright = true
+    }
     controller.moveSprite(cyberPacman, currentPlayerSpeed(), currentPlayerSpeed())
     pauseButton.setFlag(SpriteFlag.Invisible, true)
     // tutorial state + goal
@@ -332,6 +336,11 @@ function startFromMainMenu() {
     menuHint2 = destroyIfExists(menuHint2)
     cleanUIElements(menuSprites)
     gameplayState = bossActive ? "boss" : "playing"
+    // ensure Pac-Man faces right when starting the game
+    if (!facingright) {
+        cyberPacman.image.flipX()
+        facingright = true
+    }
     setVisible([pauseButton, cyberPacman, statusbar, leveltext, bossHpText], true)
     minimapSprite.setFlag(SpriteFlag.Invisible, !showMinimap)
     pauseButton.setImage(pauseIcon)
@@ -1444,9 +1453,6 @@ function fireLaser(dx: number = facingright ? 200 : -200, dy: number = 0) {
             . . . . . . . . . . . . . . . .
             . . . . . . . . . . . . . . . .
             . . . . . . . . . . . . . . . .
-            . . . . 1 1 1 1 . . . . . . . .
-            . . . . 3 3 3 3 . . . . . . . .
-            . . . . 2 2 2 2 . . . . . . . .
             . . . . 2 2 2 2 . . . . . . . .
             . . . . 3 3 3 3 . . . . . . . .
             . . . . 1 1 1 1 . . . . . . . .
@@ -1454,6 +1460,9 @@ function fireLaser(dx: number = facingright ? 200 : -200, dy: number = 0) {
             . . . . 3 3 3 3 . . . . . . . .
             . . . . 2 2 2 2 . . . . . . . .
             . . . . 2 2 2 2 . . . . . . . .
+            . . . . 3 3 3 3 . . . . . . . .
+            . . . . 1 1 1 1 . . . . . . . .
+            . . . . . . . . . . . . . . . .
             . . . . . . . . . . . . . . . .
             . . . . . . . . . . . . . . . .
             . . . . . . . . . . . . . . . .
