@@ -164,27 +164,26 @@ function showHowToPlay() {
 function updateTutorialText() {
     cleanTutorialText()
     if (tutorialComplete) {
-        tutorialText.push(makeHudText("KEY GOT!", 80, 20, 10, SpriteKind.Hud))
-        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 32, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("KEY GOT!", 80, 20, 10, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("PRESS ENTER TO START", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
         return
     }
     if (tutorialRoom == 0) {
-        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 20, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 32, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 1: MOVE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("ARROWS: MOVE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
     } else if (tutorialRoom == 1) {
-        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 20, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("SPACE: FIRE", 80, 32, 15, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 2: FIRE", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("SPACE: FIRE", 80, 28, 15, SpriteKind.Hud, fancyText.tiny_4))
     } else {
-        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 20, 15, SpriteKind.Hud))
-        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 32, 2, SpriteKind.Hud))
+        tutorialText.push(makeHudText("ROOM 3: GOAL", 80, 20, 15, SpriteKind.Hud, fancyText.tiny_4))
+        tutorialText.push(makeHudText("GRAB THE RED KEY", 80, 28, 2, SpriteKind.Hud, fancyText.tiny_4))
     }
 }
 
 function spawnTutorialEnemies() {
     cleanTutorialEnemies()
     if (tutorialRoom == 0) {
-        let e = spawnEnemy(120, 60, 30, 0, 0)
-        tutorialEnemies.push(e)
+        // Room 1: no enemies - just practice moving
     } else if (tutorialRoom == 1) {
         let e1 = spawnEnemy(100, 40, 35, 0, 1)
         let e2 = spawnEnemy(100, 80, 35, 0, 1)
@@ -677,8 +676,8 @@ function setVisible(list: Sprite[], visible: boolean) {
         }
     }
 }
-function makeHudText(text: string, x: number, y: number, color: number, kind: number): fancyText.TextSprite {
-    let t = fancyText.create(text, 0, color, fancyText.bold_sans_7)
+function makeHudText(text: string, x: number, y: number, color: number, kind: number, font: fancyText.BaseFont = fancyText.bold_sans_7): fancyText.TextSprite {
+    let t = fancyText.create(text, 0, color, font)
     t.setKind(kind)
     t.setPosition(x, y)
     return t
@@ -1705,6 +1704,11 @@ controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     handleNavigation(1)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Follower, function (player2, enemy) {
+    if (gameplayState == "howto") {
+        // touched by an enemy in tutorial -> restart tutorial
+        showHowToPlay()
+        return
+    }
     if (isGameplayPaused()) {
         return
     }
@@ -1898,6 +1902,19 @@ sprites.onOverlap(SpriteKind.Boss, SpriteKind.Projectile, function (bossSprite, 
     sprites.destroy(laser)
 })
 sprites.onOverlap(SpriteKind.Follower, SpriteKind.Projectile, function (enemy7, laser) {
+    if (gameplayState == "howto") {
+        // shoot tutorial enemies: destroy both
+        laser.destroy()
+        enemy7.destroy()
+        // remove from tutorial tracking
+        for (let i = 0; i < tutorialEnemies.length; i++) {
+            if (tutorialEnemies[i] == enemy7) {
+                tutorialEnemies.splice(i, 1)
+                break
+            }
+        }
+        return
+    }
     if (isGameplayPaused()) {
         return
     }
